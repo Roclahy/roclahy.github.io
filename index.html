@@ -53,11 +53,35 @@ img{display:block;object-fit:cover}
 .brand{font-size:18px;font-weight:720;letter-spacing:-.045em;margin-right:auto}
 .brand-logo{width:34px;border-radius:10px}
 .theme-btn,#lang{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge);font-size:13px;font-weight:650;background:var(--card)}
-.dock{position:absolute;top:19px;left:50%;transform:translateX(-50%);padding:4px;border:1px solid var(--edge);border-radius:32px;background:var(--glass);backdrop-filter:blur(18px);gap:2px;z-index:3}
-.dock button{justify-content:center;gap:7px;border-radius:24px;color:var(--muted);font-size:13px;font-weight:560;padding:9px 15px}
+.dock{
+  --slot:0;--pad:5px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;
+  width:min(516px,100% - 300px);padding:var(--pad);border:1px solid var(--edge);
+  border-radius:40px;background:linear-gradient(#ffffff09,transparent),var(--glass);
+  box-shadow:inset 0 1px 0 #fff1,0 6px 20px #0001;
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+}
+.dock::before{
+  content:"";position:absolute;inset:var(--pad) auto var(--pad) var(--pad);
+  width:calc((100% - 2 * var(--pad))/4);border-radius:32px;
+  background:linear-gradient(155deg,#ffffff12,transparent),var(--wash);
+  box-shadow:inset 0 0 0 1px #ffffff0c,0 2px 5px #0001;
+  transform:translateX(calc(var(--slot) * 100%));pointer-events:none;
+}
+[data-theme=sakura] .dock::before{background:#fff;box-shadow:0 1px 7px #80245320,inset 0 0 0 1px #ae396411}
+.dock button{position:relative;justify-content:center;gap:7px;border-radius:32px;color:var(--muted);font-size:13px;font-weight:560;min-height:42px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dock-icon{display:flex}
-.dock .hicon{width:17px;height:17px}
-.dock .is-active{color:var(--accent);background:var(--wash)}
+.dock .hicon{width:18px;height:18px}
+.dock .is-active{color:var(--accent)}
+.dock .is-active .hicon{opacity:1}
+.dock .is-active .dock-label{font-weight:650}
+.dock button:active{transform:scale(.93)}
+@media(prefers-reduced-motion:no-preference){
+ .dock.ready::before{transition:transform .4s cubic-bezier(.22,.82,.22,1.08)}
+ .dock.ready .is-active .dock-icon{animation:lift .38s ease-out}
+ @keyframes lift{0%{transform:scale(.9)}45%{transform:translateY(-2px) scale(1.12)}100%{transform:none}}
+}
 .hero{position:relative;padding:56px 0 48px 172px}
 .profile-block{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
 .avatar{position:absolute;left:6px;top:62px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;}
@@ -73,7 +97,7 @@ img{display:block;object-fit:cover}
 .profile-contact-links a:first-child{background:var(--fg);color:var(--bg)}
 .spot{overflow:hidden;border-block:1px solid var(--edge)}
 .spot{display:grid;position:relative;gap:5px;padding:30px 42% 30px 0;color:var(--muted)}
-.spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s}
+.spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s;filter:drop-shadow(0 8px 18px #0004)}
 .spot strong{color:var(--fg);font-size:32px;letter-spacing:-.05em;line-height:1.3}
 .kicker,.subhead .kicker,.writing-hero .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
 .spot b,.section-title a,.book-cta{color:var(--accent);font-size:14px;font-weight:600}
@@ -102,9 +126,8 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
 .grid small{font-size:15px}
 .project-badge{font-size:11px;padding:2px 8px;border-radius:14px;background:var(--wash);color:var(--accent)}
 .writing-card{padding:48px 0 32px;text-align:center;border-bottom:1px solid var(--edge)}
-.writing-hero h2{font-size:clamp(40px,6vw,60px);font-family:Georgia,serif;font-weight:500}
-.books-grid{max-width:490px;margin:32px auto;gap:32px}
-.book-cover{width:100%;max-width:178px;aspect-ratio:2/3;margin:0 auto 16px;border-radius:5px 12px 12px 5px;box-shadow:0 12px 28px #0004;transition:transform .3s}
+.books-grid{max-width:332px;margin:26px auto;gap:16px}
+.book-cover{width:100%;max-width:124px;aspect-ratio:16/25;margin:0 auto 12px;border-radius:3px 7px 7px 3px;box-shadow:0 6px 15px #0003;outline:1px solid var(--edge);transition:transform .3s}
 .book-copy>*:not(small){display:block}
 .rank{font-size:19px;margin-bottom:6px}
 .writing-note{font-size:14px}
@@ -125,9 +148,9 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
 @media(max-width:840px){
  body{padding-bottom:calc(115px + env(safe-area-inset-bottom))}
  .topbar{height:70px}
- .dock{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(420px,100% - 24px);box-shadow:0 6px 22px #0002}
- .dock button{flex:1;flex-direction:column;padding:7px 0;gap:3px;font-size:clamp(10px,3vw,12px)}
- .dock .hicon{width:21px;height:21px}
+ .dock{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(400px,100% - 24px);box-shadow:0 7px 22px #0002,inset 0 1px 0 #fff1}
+ .dock button{flex-direction:column;padding:7px 0;gap:3px;font-size:clamp(10px,2.9vw,12px);line-height:1.25}
+ .dock .hicon{width:22px;height:22px}
  .hero{padding-top:32px}
  .avatar{top:44px}
 }
@@ -155,7 +178,8 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
  .grid .project{padding:20px 0;gap:13px}
  .grid .project-logo{width:46px;height:48px;margin:0}
  .writing-card{padding:32px 0}
- .books-grid{gap:16px}
+ .books-grid{max-width:288px;gap:8px}
+ .book-cover{max-width:104px}
  .collabs{font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -331,11 +355,11 @@ html{scroll-padding-bottom:108px}
         <p data-i18n="bebe_desc">Una historia de humor oscuro y drama en el universo de los Addams.</p>
         <div class="books-grid">
           <a class="book-card" href="https://www.wattpad.com/story/404172546" target="_blank" rel="noopener">
-            <img class="book-cover" src="/assets/bebe-addams-libro-1.webp" alt="Portada de Bebé Addams, libro 1" loading="lazy" decoding="async">
+            <img class="book-cover" src="/assets/bebe-addams-libro-1-hd.jpg" alt="Portada de Bebé Addams, libro 1" loading="lazy" decoding="async">
             <span class="book-copy"><strong data-i18n="book1">Libro 1</strong><small data-i18n="book1_meta">Bebé Addams · Popular</small><span class="book-cta" data-i18n="read_wattpad">Leer en Wattpad</span></span>
           </a>
           <a class="book-card" href="https://www.wattpad.com/story/406864800" target="_blank" rel="noopener">
-            <img class="book-cover" src="/assets/bebe-addams-libro-2.webp" alt="Portada rosa de Bebé Addams, libro 2" loading="lazy" decoding="async">
+            <img class="book-cover" src="/assets/bebe-addams-libro-2-hd.jpg" alt="Portada rosa de Bebé Addams, libro 2" loading="lazy" decoding="async">
             <span class="book-copy"><strong data-i18n="book2">Libro 2</strong><small data-i18n="book2_meta">Bebé Addams · Nuevo</small><span class="book-cta" data-i18n="read_wattpad">Leer en Wattpad</span></span>
           </a>
         </div>
@@ -729,7 +753,9 @@ html{scroll-padding-bottom:108px}
       });
   })();
 
+  const dockBar=document.querySelector('.dock');
   function show(name){
+    dockBar.style.setProperty('--slot',nav.findIndex(b=>b.dataset.nav===name));
     panels.forEach(p=>p.hidden=p.dataset.panel!==name);
     nav.forEach(b=>{
       b.classList.toggle('is-active',b.dataset.nav===name);
@@ -743,6 +769,7 @@ html{scroll-padding-bottom:108px}
   go.forEach(b=>b.addEventListener('click',(e)=>{if(b.dataset.go){e.preventDefault();show(b.dataset.go)}}));
   const start=location.hash.slice(1);
   if(panels.some(p=>p.dataset.panel===start))show(start);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>dockBar.classList.add("ready")));
 
   function applyTheme(mode){
     const themes=['dark','sakura'];
