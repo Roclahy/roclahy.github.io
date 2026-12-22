@@ -82,10 +82,12 @@ img{display:block;object-fit:cover}
  .dock.ready .is-active .dock-icon{animation:lift .38s ease-out}
  @keyframes lift{0%{transform:scale(.9)}45%{transform:translateY(-2px) scale(1.12)}100%{transform:none}}
 }
-.hero{position:relative;padding:56px 0 48px 172px}
+.panel{padding-top:56px}
+.profile-name,h2{font-size:38px;line-height:1.15;letter-spacing:-.055em;font-weight:700}
+.hero{position:relative;padding:0 0 48px 172px}
 .profile-block{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
-.avatar{position:absolute;left:6px;top:62px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;}
-.profile-name{display:flex;align-items:center;gap:9px;font-size:38px;line-height:1.15;letter-spacing:-.055em}
+.avatar{position:absolute;left:6px;top:6px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;}
+.profile-name{display:flex;align-items:center;gap:9px}
 .verified-icon{display:block;width:22px;color:var(--accent)}
 .profile-handle,.profile-description,small,.subhead p,.writing-hero p,.timeline p,.writing-note,.site-footer,.site-metric{color:var(--muted)}
 .role,.profile-description{width:100%}
@@ -116,8 +118,8 @@ h3{font-size:24px;letter-spacing:-.045em;line-height:1.25}
 small{display:block;font-size:14px;margin-top:4px}
 .site-metric,.site-footer{font-size:12px;justify-content:center;margin-top:34px;gap:7px}
 .site-metric-eye,.site-footer-logo{width:17px;border-radius:5px}
-.subhead{padding:42px 0 22px}
-h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin:8px 0 12px}
+.subhead{padding-bottom:34px}
+.writing-hero .kicker{margin:10px 0 12px}
 .grid,.books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid .project{align-items:flex-start;gap:16px;padding:24px 0;border-top:1px solid var(--edge)}
 .grid{gap:0 36px}
@@ -125,7 +127,7 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
 .grid .project-logo{width:58px;height:58px;margin-bottom:10px}
 .grid small{font-size:15px}
 .project-badge{font-size:11px;padding:2px 8px;border-radius:14px;background:var(--wash);color:var(--accent)}
-.writing-card{padding:48px 0 32px;text-align:center;border-bottom:1px solid var(--edge)}
+.writing-card{padding:0 0 32px;text-align:center;border-bottom:1px solid var(--edge)}
 .books-grid{max-width:332px;margin:26px auto;gap:16px}
 .book-cover{width:100%;max-width:124px;aspect-ratio:16/25;margin:0 auto 12px;border-radius:3px 7px 7px 3px;box-shadow:0 6px 15px #0003;outline:1px solid var(--edge);transition:transform .3s}
 .book-copy>*:not(small){display:block}
@@ -151,14 +153,16 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
  .dock{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(400px,100% - 24px);box-shadow:0 7px 22px #0002,inset 0 1px 0 #fff1}
  .dock button{flex-direction:column;padding:7px 0;gap:3px;font-size:clamp(10px,2.9vw,12px);line-height:1.25}
  .dock .hicon{width:22px;height:22px}
- .hero{padding-top:32px}
- .avatar{top:44px}
+ .panel{padding-top:32px}
+ .avatar{top:12px}
 }
 @media(max-width:620px){
- .hero{padding:22px 0 34px;text-align:center}
+ .panel{padding-top:24px}
+ .hero{padding:0 0 34px;text-align:center}
  .profile-block{flex-direction:column;gap:3px}
- .profile-name{font-size:33px}
- .avatar{position:static;width:112px;height:112px;margin-bottom:17px}
+ .profile-name,h2{font-size:clamp(29px,8.5vw,33px)}
+ .profile-name,.profile-handle{order:-1}
+ .avatar{position:static;width:112px;height:112px;margin:16px 0 12px}
  .profile-handle{font-size:14px}
  .profile-description{font-size:15px;line-height:1.6}
  .role{font-size:16px}
@@ -173,18 +177,18 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
  .section-title a,.book-cta{font-size:12px}
  .latest-item,.project-list .project{gap:11px;font-size:15px}
  .latest-source{width:36px;height:36px}
- .subhead{padding:30px 0 24px}
+ .subhead{padding-bottom:28px}
  .grid{grid-template-columns:1fr;gap:0}
  .grid .project{padding:20px 0;gap:13px}
  .grid .project-logo{width:46px;height:48px;margin:0}
- .writing-card{padding:32px 0}
+ .writing-card{padding-bottom:32px}
  .books-grid{max-width:288px;gap:8px}
  .book-cover{max-width:104px}
  .collabs{font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){
  .panel{animation:enter .25s ease-out}
- @keyframes enter{from{opacity:0;transform:translateY(6px)}}
+ @keyframes enter{from{opacity:0}}
  ::view-transition-old(root){animation:none}
  ::view-transition-new(root){animation:reveal .38s ease-out}
  @keyframes reveal{from{clip-path:circle(0 at var(--x) 36px)}to{clip-path:circle(150vmax at var(--x) 36px)}}
@@ -350,8 +354,8 @@ html{scroll-padding-bottom:108px}
   <section class="panel" data-panel="escritura" hidden>
     <article class="writing-card">
       <div class="writing-hero">
-        <p class="kicker" data-i18n="bebe_kicker">Una historia Wenclair</p>
         <h2>Bebé Addams</h2>
+        <p class="kicker" data-i18n="bebe_kicker">Una historia Wenclair</p>
         <p data-i18n="bebe_desc">Una historia de humor oscuro y drama en el universo de los Addams.</p>
         <div class="books-grid">
           <a class="book-card" href="https://www.wattpad.com/story/404172546" target="_blank" rel="noopener">
