@@ -67,12 +67,13 @@ img{display:block;object-fit:cover}
 .role,.profile-description{width:100%}
 .role{font-size:18px;font-weight:580;margin:6px 0 2px}
 .profile-description{max-width:580px;text-wrap:pretty}
-.profile-contact-links{margin-top:22px}
-.profile-contact-links a{font-size:14px;font-weight:600;min-height:44px;padding:0 20px;border:1px solid var(--edge);border-radius:28px}
+.profile-contact-links{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,310px);margin-top:22px}
+.profile-contact-links a{justify-content:center;text-align:center}
+.profile-contact-links a{font-size:14px;font-weight:600;min-height:44px;padding:0 8px;gap:6px;border:1px solid var(--edge);border-radius:28px}
 .profile-contact-links a:first-child{background:var(--fg);color:var(--bg)}
 .spot{overflow:hidden;border-block:1px solid var(--edge)}
 .spot{display:grid;position:relative;gap:5px;padding:30px 42% 30px 0;color:var(--muted)}
-.spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s;filter:drop-shadow(0 8px 18px #0004)}
+.spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s}
 .spot strong{color:var(--fg);font-size:32px;letter-spacing:-.05em;line-height:1.3}
 .kicker,.subhead .kicker,.writing-hero .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
 .spot b,.section-title a,.book-cta{color:var(--accent);font-size:14px;font-weight:600}
@@ -138,8 +139,8 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
  .profile-handle{font-size:14px}
  .profile-description{font-size:15px;line-height:1.6}
  .role{font-size:16px}
- .profile-contact-links{justify-content:center}
- .profile-contact-links a{padding:0 14px;gap:6px;font-size:13px}
+ .profile-contact-links{margin-inline:auto;width:min(100%,290px)}
+ .profile-contact-links a{padding:0 7px;gap:6px;font-size:13px}
  .spot{padding:23px 40% 23px 0;font-size:14px}
  .spot strong{font-size:25px}
  .spot img{width:39%;right:-2%;top:24px}
@@ -167,12 +168,11 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 html{scroll-padding-bottom:108px}
 .brand-logo,.site-footer-logo{aspect-ratio:1}
-.avatar,.book-cover,.project-logo,.latest-source,.spot img{background-color:var(--wash)}
-.spot img{border-radius:12% / 6%}
+.avatar,.book-cover,.project-logo,.latest-source{background-color:var(--wash)}
 .project-logo img,.latest-source img,.row-icon img{aspect-ratio:1}
 .latest-copy,.project>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){
- .profile-contact-links a{font-size:12px;padding:0 11px}
+ .profile-contact-links a{font-size:12px;padding:0 6px}
  .spot{padding-left:0}
  .spot strong{font-size:22px}
  .spot img{top:48px}
@@ -208,7 +208,7 @@ html{scroll-padding-bottom:108px}
         </h1>
         <div class="profile-handle">@roclahy</div>
         <p class="role" data-i18n="role">Fundadora y CEO de RoCla™</p>
-        <p class="profile-description" data-i18n="profile_description">Dirijo el diseño y la estrategia de productos digitales. Desde 2019 escribo sobre tecnología para millones de lectores. Leo de agosto.</p>
+        <p class="profile-description" data-i18n="profile_description">Dirijo el diseño y la estrategia de productos digitales. Mis artículos sobre tecnología han llegado a millones de lectores. Leo de agosto.</p>
       </div>
       <div class="profile-contact-links" aria-label="Contacto rápido">
         <a href="#proyectos" data-go="proyectos"><span data-i18n="explore">Ver proyectos</span> →</a>
@@ -358,14 +358,15 @@ html{scroll-padding-bottom:108px}
     </div>
 
     <ol class="timeline">
-      <li><strong>2019 · Roclahy</strong><p data-i18n="first">Empecé a publicar sobre tecnología. En Roclahy.com comparto tutoriales, análisis y experiencias personales.</p></li>
+      <li><strong>2019 · iTecnoGeek</strong><p data-i18n="first">Fundé iTecnoGeek en Telegram. Llegó a ser el canal independiente de tecnología más grande de Cuba.</p></li>
+      <li><strong>Roclahy.com</strong><p data-i18n="blog">En mi blog publico tutoriales, análisis y reseñas de tecnología.</p></li>
       <li><strong>Clientes de ETECSA</strong><p data-i18n="community">Fundé una comunidad que reúne a más de 100 000 personas.</p></li>
       <li><strong>RoCla™</strong><p data-i18n="founder">Como fundadora y CEO, dirijo la estrategia de producto y participo en el diseño y las pruebas de calidad.</p></li>
     </ol>
-    <h3 data-i18n="collabs">Colaboraciones</h3>
+    <h3 data-i18n="collabs">Otros proyectos y colaboraciones</h3>
     <div class="trajectory-card">
       <div class="collabs">
-        <span>Fanatictech</span><span>iTecnoGeek</span><span>Lnk.Bio</span><span>Solid Explorer</span><span>Telegraph X</span>
+        <span>Fanatictech</span><span>Lnk.Bio</span><span>Solid Explorer</span><span>Telegraph X</span>
         <span>2FAS Auth</span><span>Proton</span><span>Combot</span><span>NotifyMe.Music</span><span>ReactBot</span>
         <span>EmailGate</span><span>Spotify Release</span><span>Livegram</span><span>Keep Bot</span><span>Sats.mobi</span>
       </div>
@@ -472,7 +473,7 @@ html{scroll-padding-bottom:108px}
       theme_dark:'Cambiar a tema oscuro',
       theme_sakura:'Cambiar a tema Sakura',
       role:"Fundadora y CEO de RoCla™",
-      profile_description:"Dirijo el diseño y la estrategia de productos digitales. Desde 2019 escribo sobre tecnología para millones de lectores. Leo de agosto.",
+      profile_description:"Dirijo el diseño y la estrategia de productos digitales. Mis artículos sobre tecnología han llegado a millones de lectores. Leo de agosto.",
       explore:"Ver proyectos",
       spot:"Consulta tu saldo, gestiona tus planes y monitorea la red de Cubacel.",
       see:"Conocer la app ↗",
@@ -483,10 +484,11 @@ html{scroll-padding-bottom:108px}
       bebe_note:"Dos libros y una banda sonora para acompañar la lectura.",
       bebe_desc:"Una historia de humor oscuro y drama en el universo de los Addams.",
       links_title:"Mi trayectoria",
-      first:"Empecé a publicar sobre tecnología. En Roclahy.com comparto tutoriales, análisis y experiencias personales.",
+      first:"Fundé iTecnoGeek en Telegram. Llegó a ser el canal independiente de tecnología más grande de Cuba.",
       community:"Fundé una comunidad que reúne a más de 100 000 personas.",
       founder:"Como fundadora y CEO, dirijo la estrategia de producto y participo en el diseño y las pruebas de calidad.",
-      collabs:"Colaboraciones",
+      blog:"En mi blog publico tutoriales, análisis y reseñas de tecnología.",
+      collabs:"Otros proyectos y colaboraciones",
     },
     en:{
       telegram:'Telegram',
@@ -527,7 +529,7 @@ html{scroll-padding-bottom:108px}
       theme_dark:'Switch to dark mode',
       theme_sakura:'Switch to Sakura theme',
       role:"Founder & CEO of RoCla™",
-      profile_description:"I lead digital product design and strategy. Since 2019, my writing on technology has reached millions of readers. An August Leo.",
+      profile_description:"I lead digital product design and strategy. My writing on technology has reached millions of readers. An August Leo.",
       explore:"View projects",
       spot:"Check your balance, manage plans and monitor the Cubacel network.",
       see:"Explore the app ↗",
@@ -538,10 +540,11 @@ html{scroll-padding-bottom:108px}
       bebe_note:"Two books and a soundtrack to accompany the story.",
       bebe_desc:"A story of dark humor and drama set in the Addams universe.",
       links_title:"My journey",
-      first:"I started writing about technology. I share guides, reviews and personal experiences on Roclahy.com.",
+      first:"I founded iTecnoGeek on Telegram. It grew to become Cuba’s largest independent technology channel on the platform.",
       community:"I founded a community of over 100,000 people.",
       founder:"As founder and CEO, I lead product strategy and contribute to design and quality assurance.",
-      collabs:"Collaborations",
+      blog:"I publish tech tutorials, analysis and reviews on my blog.",
+      collabs:"Other projects and collaborations",
     }
   };
   const t=(key)=>messages[locale][key]||messages.es[key]||key;
