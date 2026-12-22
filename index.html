@@ -2,10 +2,9 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Portfolio personal de Rosanna, conocida como Roclahy: tecnología, QA, contenido, escritura y proyectos digitales.">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Rosanna — Roclahy">
 <meta property="og:description" content="Tecnología, QA, contenido, escritura y proyectos digitales.">
 <meta property="og:type" content="website">
@@ -24,917 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://roclahy.me/#person","name":"Rosanna","alternateName":"Roclahy","url":"https://roclahy.me/","identifier":[{"@type":"PropertyValue","propertyID":"Telegram User ID","value":"1480932444"}],"sameAs":["https://t.me/rclhy","https://bsky.app/profile/roclahy.me","https://roclahy.com/"]}
 </script><style>
-:root{
-  color-scheme:light;
-  --bg:#f5f5f7;--surface:#fff;--surface2:rgba(255,255,255,.86);
-  --text:#1d1d1f;--muted:#6e6e73;--faint:#86868b;
-  --line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.13);
-  --accent:#0071e3;--accentSoft:rgba(0,113,227,.08);
-  --shadow:0 18px 50px rgba(0,0,0,.07);--icon:none;
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#000;--surface:#161617;--surface2:rgba(28,28,30,.88);
-  --text:#f5f5f7;--muted:#a1a1a6;--faint:#8e8e93;
-  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.16);
-  --accent:#2997ff;--accentSoft:rgba(41,151,255,.12);
-  --shadow:0 18px 50px rgba(0,0,0,.32);--icon:invert(1);
-}
-html[data-theme="sakura"]{
-  color-scheme:light;
-  --bg:#fff7fa;--surface:#fff1f6;--surface2:rgba(255,235,243,.90);
-  --text:#34272e;--muted:#765f69;--faint:#9b7f8b;
-  --line:rgba(137,72,98,.14);--line2:rgba(137,72,98,.22);
-  --accent:#d84f88;--accentSoft:rgba(216,79,136,.12);
-  --shadow:0 16px 42px rgba(126,57,86,.08);--icon:none;
-}
-@media(prefers-color-scheme:dark){
-  html:not([data-theme]){
-    color-scheme:dark;
-    --bg:#000;--surface:#161617;--surface2:rgba(28,28,30,.88);
-    --text:#f5f5f7;--muted:#a1a1a6;--faint:#8e8e93;
-    --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.16);
-    --accent:#2997ff;--accentSoft:rgba(41,151,255,.12);
-    --shadow:0 18px 50px rgba(0,0,0,.32);--icon:invert(1);
-  }
-}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{
-  margin:0;min-width:320px;min-height:100vh;
-  padding:0 14px calc(108px + env(safe-area-inset-bottom));
-  background:radial-gradient(circle at 8% 0,rgba(0,113,227,.06),transparent 26rem),var(--bg);
-  color:var(--text);
-  font-family:Inter,InterVariable,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"liga" 1,"calt" 1;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-button,a{font:inherit;-webkit-tap-highlight-color:transparent}
-button{color:inherit}
-a{color:inherit;text-decoration:none}
-img{display:block}
-.topbar{
-  position:relative;top:auto;z-index:auto;width:min(100%,760px);height:64px;margin:auto;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:transparent;
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:-.025em}
-.brand-logo{width:32px;height:32px;border-radius:10px;object-fit:cover}
-.theme-btn{
-  width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);
-  border-radius:50%;background:var(--surface2);cursor:pointer
-}
-.hicon{width:19px;height:19px;object-fit:contain;filter:var(--icon);opacity:.82}
-.shell{width:min(100%,760px);margin:auto}
-.panel{animation:in .2s ease}
-.panel[hidden]{display:none!important}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero{
-  display:block;text-align:center;
-  padding:34px 0 28px;border-bottom:1px solid var(--line)
-}
-.profile-block{display:flex;flex-direction:column;align-items:center}
-.profile-name{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:18px;font-weight:750;letter-spacing:-.03em}
-.profile-handle{margin-top:4px;color:var(--muted);font-size:14px;font-weight:600}
-.profile-description{
-  max-width:620px;margin:12px auto 0;color:var(--faint);
-  font-size:13px;line-height:1.55;letter-spacing:.01em
-}
-.site-metric{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  margin:22px auto 0;padding:12px 0 0;border-top:1px solid var(--line);
-  color:var(--faint);font-size:11px
-}
-.site-metric .hicon{width:14px;height:14px;opacity:.72}
-.site-metric-main{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
-.site-metric strong{font-size:11.5px;line-height:1;font-weight:700;letter-spacing:-.01em;color:var(--muted)}
-.site-metric span{color:var(--faint);font-size:11px;font-weight:550}
-.verified-icon{width:19px;height:19px;color:#1d9bf0;flex:0 0 auto}
-.verified-badge{display:inline-grid;place-items:center;padding:0;border:0;background:transparent;border-radius:50%}
-.hero h1{margin-top:24px}
-.avatar{
-  width:82px;height:82px;border-radius:50%;object-fit:cover;object-position:center 34%;
-  box-shadow:0 0 0 1px var(--line),0 10px 26px rgba(0,0,0,.09)
-}
-.kicker{margin:0 0 8px;color:var(--accent);font-size:13px;font-weight:700}
-h1,h2,h3{margin:0;letter-spacing:-.045em}
-h1{font-size:clamp(36px,7vw,60px);line-height:1}
-h2{font-size:clamp(34px,6vw,52px);line-height:1.02}
-h3{font-size:20px}
-.lead{
-  max-width:690px;margin:14px auto 0;color:var(--muted);font-size:17px;line-height:1.5;letter-spacing:-.018em
-}
-.identity{
-  margin:12px auto 0;color:var(--faint);font-size:13px;line-height:1.55
-}
-.profile-contact-links{
-  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap
-}
-.profile-contact-links a{
-  display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;
-  border:1px solid var(--line);border-radius:999px;background:var(--surface2);
-  color:var(--muted);font-size:11.5px;font-weight:650;
-  transition:background .18s ease,border-color .18s ease,color .18s ease
-}
-.profile-contact-links a:hover{border-color:var(--line2);color:var(--text)}
-.profile-contact-links .hicon{width:15px;height:15px}
-.latest-section{padding-top:36px}
-.latest-title{margin-bottom:14px}
-.latest-feed{
-  display:grid;overflow:hidden;border:1px solid var(--line);border-radius:22px;
-  background:var(--surface)
-}
-.latest-item{
-  min-height:74px;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px;
-  padding:14px 16px;border-bottom:1px solid var(--line);
-  transition:background .18s ease
-}
-.latest-item:last-child{border-bottom:0}
-.latest-item:hover{background:var(--accentSoft)}
-.latest-item:hover .latest-copy strong{color:var(--text)}
-.latest-source{
-  display:flex;align-items:center;gap:6px;color:var(--faint);font-size:10.5px;font-weight:650;
-  white-space:nowrap
-}
-.latest-source .hicon{width:17px;height:17px}
-.telegram-item .latest-source{color:#2aabee}
-.latest-copy{min-width:0}
-.latest-copy strong{
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
-  color:var(--text);font-size:14px;line-height:1.35;letter-spacing:-.015em
-}
-.latest-copy small{display:block;margin-top:4px;color:var(--faint);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.telegram-item .latest-source{color:#2aabee}
-.section{padding:26px 0 0}
-.section-title{
-  display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px
-}
-.section-title p{margin:0;color:var(--muted);font-size:13px}
-.section-title a{color:var(--accent);font-size:13px;font-weight:650}
-.rows{display:grid;gap:9px}
-.row{
-  min-height:76px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px;
-  padding:13px 15px;border:1px solid var(--line);border-radius:20px;background:var(--surface)
-}
-.row:hover{border-color:var(--line2)}
-.row-icon{
-  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;
-  background:#0b0b0c;border:1px solid var(--line)
-}
-.row-icon img{width:100%;height:100%;object-fit:cover}
-.row-icon.soft{background:var(--accentSoft)}
-.row-icon.soft img{width:22px;height:22px;filter:var(--icon)}
-.row-copy strong{display:block;font-size:15px;letter-spacing:-.02em}
-.row-copy small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35}
-.arrow{color:var(--faint);font-size:18px}
-.article-row{
-  min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:13px 2px;border-bottom:1px solid var(--line)
-}
-.article-row:first-child{border-top:1px solid var(--line)}
-.article-row span:first-child{font-size:14px;font-weight:600;line-height:1.35}
-.article-row small{display:block;margin-top:3px;color:var(--faint);font-size:11px}
-.subhead{padding:28px 0 18px}
-.subhead p{max-width:650px;margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
-.project-list{
-  display:grid;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface)
-}
-.project{
-  min-height:88px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:14px;
-  padding:15px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;
-  transition:background .18s ease
-}
-.project:last-child{border-bottom:0}
-.project:hover{background:var(--accentSoft)}
-.project-logo{
-  width:50px;height:50px;border-radius:14px;overflow:hidden;display:grid;place-items:center;
-  background:#050505;border:1px solid var(--line)
-}
-.project-logo img{width:100%;height:100%;object-fit:cover}
-.project-logo.rocla-proxy{background:#0253f2;border:0}
-.project-logo.rocla img{width:42px;height:42px;object-fit:contain}
-.project-logo.vpn{background:#1460f3}
-.project-logo.vpn img{width:42px;height:42px;object-fit:contain}
-.project-logo.telegram-id{border:0;background:transparent}
-.project-logo.mi-ecoflow{background:#000;border:0;border-radius:14px}
-.project-logo.notas{background:#000;border:0}
-.project-logo.speedcopy{background:#dcebfb;border:0}
-.project-logo.argos{background:#061229;border:0}
-.project-logo.generic{background:var(--accentSoft)}
-.project-logo.generic .hicon{width:23px;height:23px}
-.project strong{display:block;font-size:16px;letter-spacing:-.025em}
-.project small{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.38}
-.writing-card{
-  overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:var(--shadow)
-}
-.writing-hero{
-  padding:28px;background:linear-gradient(145deg,rgba(0,0,0,.05),transparent),var(--surface)
-}
-.writing-mark{
-  width:52px;height:52px;margin-bottom:18px;border-radius:16px;display:grid;place-items:center;
-  background:#0b0b0c
-}
-.writing-mark .hicon{filter:invert(1);width:25px;height:25px}
-.writing-card h2{font-size:clamp(36px,7vw,56px)}
-.writing-card p{max-width:640px;margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
-.books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.book-card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);
-  border-radius:22px;background:var(--surface2)}
-.book-card:hover{border-color:var(--line2)}
-.book-cover{width:96px;aspect-ratio:2/3;border-radius:13px;object-fit:cover;box-shadow:0 10px 28px rgba(0,0,0,.18)}
-.book-copy strong{display:block;font-size:16px;letter-spacing:-.025em}
-.book-copy small{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.4}
-.book-copy .book-cta{display:inline-flex;margin-top:11px;color:var(--accent);font-size:12px;font-weight:700}
-.writing-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.cta{
-  min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;
-  border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700
-}
-.cta.secondary{background:var(--accentSoft);color:var(--accent)}
-.writing-note{
-  padding:18px 28px 24px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;line-height:1.5
-}
-.links-card{
-  padding:4px 16px;border:1px solid var(--line);border-radius:24px;background:var(--surface)
-}
-.link-row{
-  min-height:66px;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;
-  padding:10px 8px;border-bottom:1px solid var(--line)
-}
-.link-row:last-child{border-bottom:0}
-.link-row .hicon{width:20px;height:20px;justify-self:center}
-.link-row strong{display:block;font-size:15px}
-.link-row small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
-details{
-  margin-top:12px;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden
-}
-summary{
-  min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:0 16px;cursor:pointer;list-style:none;font-size:14px;font-weight:650
-}
-summary::-webkit-details-marker{display:none}
-details[open] summary{border-bottom:1px solid var(--line)}
-.collabs{
-  display:flex;flex-wrap:wrap;gap:8px;padding:16px
-}
-.collabs span{
-  padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px
-}
-.dock{
-  position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);
-  width:min(calc(100% - 20px),560px);display:flex;gap:4px;padding:5px;border:1px solid var(--line);
-  border-radius:22px;background:color-mix(in srgb,var(--surface) 82%,transparent);
-  box-shadow:0 14px 42px rgba(0,0,0,.14);backdrop-filter:blur(28px) saturate(170%);
-  -webkit-backdrop-filter:blur(24px) saturate(160%)
-}
-.dock button{
-  flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  border:0;border-radius:16px;background:transparent;color:var(--muted);cursor:pointer
-}
-.dock button.is-active{background:var(--accentSoft);color:var(--accent)}
-.dock .hicon{width:18px;height:18px}
-.dock span{font-size:10px;font-weight:650}
-@media(max-width:620px){
-  .latest-item{grid-template-columns:66px minmax(0,1fr);gap:10px;min-height:68px;padding:13px 14px}
-  .latest-copy strong{font-size:13.5px}
-  .books-grid{grid-template-columns:1fr}
-  .book-card{grid-template-columns:86px 1fr}
-  .book-cover{width:86px}
-  body{padding-inline:12px}
-  .topbar{height:60px}
-  .hero{padding-top:22px}
-  .avatar{width:78px;height:78px}
-  .profile-description{max-width:330px;font-size:12.5px}
-  .site-metric{margin-top:20px;padding-top:11px}
-  .site-metric strong{font-size:11.5px}
-  h1{font-size:42px}
-  .lead{font-size:16px}
-  .row{min-height:72px;border-radius:18px}
-  .project{min-height:82px;padding:13px 14px}
-  .project-logo{width:46px;height:46px}
-  .writing-card{border-radius:24px}
-  .writing-hero{padding:24px}
-  .writing-note{padding:16px 24px 22px}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
-/* Apple-style refinement */
-body{
-  background:var(--bg);
-}
-.topbar{
-  position:relative;
-  top:auto;
-  z-index:auto;
-  height:62px;
-  padding:0 2px;
-  background:transparent;
-}
-.brand{
-  gap:9px;
-  font-size:15px;
-  font-weight:700;
-}
-.brand-logo{
-  width:28px;
-  height:28px;
-  border-radius:8px;
-}
-.theme-btn{
-  width:40px;
-  height:40px;
-  background:color-mix(in srgb,var(--surface2) 92%,transparent);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-  transition:transform .18s ease,background .18s ease,border-color .18s ease;
-}
-.theme-btn:active{transform:scale(.95)}
-.hero{
-  padding:40px 0 30px;
-  border-bottom:0;
-}
-.avatar{
-  width:84px;
-  height:84px;
-  box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.10);
-}
-.profile-name{
-  margin-top:14px;
-  font-size:19px;
-  font-weight:720;
-}
-.profile-handle{
-  margin-top:3px;
-  font-size:13px;
-}
-.profile-description{
-  max-width:430px;
-  margin-top:13px;
-  font-size:12.5px;
-  line-height:1.6;
-  letter-spacing:0;
-}
-.profile-contact-links{
-  margin-top:16px;
-}
-.profile-contact-links a{
-  min-height:35px;
-  padding:0 12px;
-  background:color-mix(in srgb,var(--surface2) 92%,transparent);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-}
-.latest-section{
-  padding-top:38px;
-}
-.section-title{
-  margin-bottom:13px;
-}
-.section-title h3{
-  font-size:22px;
-  letter-spacing:-.035em;
-}
-.section-title p{
-  margin-top:3px;
-  font-size:12.5px;
-}
-.latest-feed,
-.project-list,
-.links-card{
-  border-radius:24px;
-  background:color-mix(in srgb,var(--surface) 96%,var(--bg));
-  box-shadow:0 1px 0 rgba(255,255,255,.025);
-}
-.latest-item{
-  min-height:72px;
-  padding:14px 16px;
-}
-.latest-source{
-  font-size:10px;
-  letter-spacing:.01em;
-}
-.latest-copy strong{
-  font-size:13.5px;
-  line-height:1.38;
-}
-.project{
-  min-height:86px;
-  padding:14px 16px;
-}
-.project-logo{
-  width:48px;
-  height:48px;
-  border-radius:13px;
-}
-.project strong{
-  font-size:15.5px;
-}
-.project small{
-  margin-top:4px;
-  line-height:1.42;
-}
-.writing-card{
-  border-radius:26px;
-  box-shadow:0 1px 0 rgba(255,255,255,.025);
-}
-.writing-hero{
-  padding:26px;
-  background:var(--surface);
-}
-.book-card{
-  border-radius:20px;
-  background:color-mix(in srgb,var(--surface2) 94%,transparent);
-}
-.links-card{
-  padding:3px 14px;
-}
-details{
-  border-radius:20px;
-  background:color-mix(in srgb,var(--surface) 96%,var(--bg));
-}
-.site-metric{
-  margin:30px auto 0;
-  padding:0;
-  border:0;
-  opacity:.72;
-  font-size:10.5px;
-}
-.site-metric .hicon{
-  width:13px;
-  height:13px;
-}
-.site-metric strong{
-  font-size:10.5px;
-  font-weight:650;
-  color:var(--faint);
-}
-.site-metric span{
-  font-size:10.5px;
-  font-weight:500;
-}
-.dock{
-  border-radius:24px;
-  background:color-mix(in srgb,var(--surface) 78%,transparent);
-  box-shadow:0 12px 38px rgba(0,0,0,.16);
-  backdrop-filter:blur(30px) saturate(180%);
-  -webkit-backdrop-filter:blur(30px) saturate(180%);
-}
-.dock button{
-  border-radius:18px;
-}
-.dock button.is-active{
-  background:color-mix(in srgb,var(--accent) 14%,transparent);
-}
-.site-footer{
-  width:min(100%,760px);
-  margin:34px auto 0;
-  padding:0 0 28px;
-  color:var(--faint);
-  text-align:center;
-  font-size:10.5px;
-  line-height:1.4;
-}
-@media(max-width:620px){
-  .hero{padding-top:30px;padding-bottom:26px}
-  .avatar{width:80px;height:80px}
-  .latest-section{padding-top:34px}
-  .latest-feed,.project-list,.links-card{border-radius:22px}
-  .site-metric{margin-top:26px}
-  .site-footer{margin-top:28px;padding-bottom:24px}
-}
-
-/* Structural refinements */
-.latest-feed{
-  display:grid;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-.latest-item{
-  min-height:72px;
-  padding:14px 2px;
-  border-bottom:1px solid var(--line);
-  background:transparent;
-}
-.latest-item:first-child{border-top:1px solid var(--line)}
-.latest-item:hover{background:transparent}
-.latest-source{justify-content:flex-start}
-.telegram-item .latest-source{
-  justify-content:center;
-  align-self:stretch;
-}
-.project-list{
-  display:grid;
-  gap:10px;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-.project{
-  min-height:86px;
-  padding:14px 16px;
-  border:1px solid var(--line);
-  border-radius:21px;
-  background:color-mix(in srgb,var(--surface) 96%,var(--bg));
-  box-shadow:0 1px 0 rgba(255,255,255,.025);
-}
-.project:last-child{border-bottom:1px solid var(--line)}
-.project:hover{background:var(--surface2);border-color:var(--line2)}
-.roclahy-tech-logo{
-  background:#050505;
-}
-.roclahy-tech-logo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.writing-mark{display:none!important}
-
-/* Cleaner Apple-like tab bar */
-.dock{
-  width:min(calc(100% - 24px),500px);
-  gap:2px;
-  padding:7px 8px;
-  border-radius:27px;
-  background:color-mix(in srgb,var(--surface) 74%,transparent);
-  border:1px solid var(--line);
-  box-shadow:0 12px 36px rgba(0,0,0,.16);
-  backdrop-filter:blur(32px) saturate(190%);
-  -webkit-backdrop-filter:blur(32px) saturate(190%);
-}
-.dock button{
-  min-height:54px;
-  gap:2px;
-  border-radius:18px;
-  background:transparent!important;
-  color:var(--muted);
-}
-.dock-icon{
-  width:34px;
-  height:30px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  transition:background .18s ease,transform .18s ease;
-}
-.dock-label{
-  font-size:9.5px;
-  font-weight:650;
-  letter-spacing:-.01em;
-}
-.dock button.is-active{
-  color:var(--accent);
-}
-.dock button.is-active .dock-icon{
-  background:var(--accentSoft);
-  transform:translateY(-1px);
-}
-.dock button.is-active .dock-icon .hicon{
-  opacity:1;
-}
-.dock button:active .dock-icon{transform:scale(.94)}
-
-/* Footer is deliberately separated from the fixed navigation */
-.site-footer{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:min(100%,760px);
-  margin:34px auto 0;
-  padding:14px 0 calc(96px + env(safe-area-inset-bottom));
-  color:var(--faint);
-  font-size:10.5px;
-  text-align:center;
-}
-.site-footer-logo{
-  width:20px;
-  height:20px;
-  border-radius:6px;
-  object-fit:cover;
-  opacity:.82;
-}
-@media(max-width:620px){
-  .project-list{gap:9px}
-  .project{border-radius:20px}
-  .dock{width:calc(100% - 24px)}
-  .site-footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
-}
-
-/* Profile balance refinement */
-.profile-contact-links{
-  display:flex;
-  justify-content:center;
-  width:min(100%,344px);
-  margin:16px auto 0;
-  gap:10px;
-}
-.profile-contact-links a{
-  width:auto;
-  min-height:38px;
-  padding:0 14px;
-  justify-content:center;
-}
-.hero{
-  padding-top:28px;
-}
-.avatar{
-  width:94px;
-  height:94px;
-}
-@media(max-width:620px){
-  .hero{padding-top:18px}
-  .avatar{width:90px;height:90px}
-  .profile-contact-links{width:min(100%,340px)}
-}
-
-/* Bio copy refinement */
-.profile-description{
-  max-width:590px;
-  font-size:13px;
-  line-height:1.65;
-}
-@media(max-width:620px){
-  .profile-description{max-width:540px;font-size:12.5px;line-height:1.62}
-}
-
-/* Views counter: render in the parent document so it inherits the active theme. */
-.site-metric{
-  position:relative;
-  gap:4px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:var(--muted)!important;
-  opacity:1!important;
-}
-.site-metric-eye{
-  width:14px;
-  height:14px;
-  flex:none;
-  color:currentColor;
-  opacity:.88;
-}
-.site-metric-main{
-  display:inline-flex;
-  align-items:baseline;
-  column-gap:10px;
-  flex-wrap:nowrap;
-  white-space:nowrap;
-}
-.site-metric strong,
-.site-metric span{
-  color:currentColor!important;
-}
-.site-metric strong{
-  display:block;
-  min-width:8ch;
-  width:auto;
-  flex:0 0 auto;
-  text-align:right;
-  white-space:nowrap;
-  font-size:11.5px;
-  font-weight:650;
-  font-variant-numeric:tabular-nums;
-}
-.site-metric span{
-  white-space:nowrap;
-  font-size:11px;
-  font-weight:500;
-}
-.views-counter-frame{
-  position:absolute;
-  width:1px;
-  height:1px;
-  left:-9999px;
-  top:-9999px;
-  border:0;
-  opacity:0;
-  pointer-events:none;
-}
-/* Always-open trajectory card */
-.trajectory-card{
-  margin-top:12px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  background:color-mix(in srgb,var(--surface) 96%,var(--bg));
-  overflow:hidden;
-}
-.trajectory-title{
-  min-height:62px;
-  display:flex;
-  align-items:center;
-  padding:0 16px;
-  border-bottom:1px solid var(--line);
-  font-size:14px;
-  font-weight:650;
-}
-
-/* Compact Material You navigation + neutral dark-mode icon treatment */
-html[data-theme="dark"] .hicon{
-  filter:brightness(0) invert(1);
-  opacity:.78;
-}
-
-.dock{
-  bottom:max(12px,env(safe-area-inset-bottom));
-  width:min(calc(100% - 44px),390px);
-  gap:0;
-  padding:4px 6px;
-  border-radius:30px;
-  background:color-mix(in srgb,var(--surface) 88%,transparent);
-  border:1px solid var(--line);
-  box-shadow:0 8px 26px rgba(0,0,0,.18);
-  backdrop-filter:blur(24px) saturate(150%);
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
-}
-.dock button{
-  min-height:50px;
-  padding:3px 4px 4px;
-  gap:2px;
-  border-radius:24px;
-  background:transparent;
-  color:var(--muted);
-}
-.dock button.is-active{
-  background:transparent;
-  color:var(--accent);
-}
-.dock-icon{
-  width:46px;
-  height:28px;
-  display:grid;
-  place-items:center;
-  border-radius:18px;
-  transition:background .18s ease,color .18s ease;
-}
-.dock-icon .hicon{display:none}
-.dock-icon::before{
-  content:"";
-  width:20px;
-  height:20px;
-  background:currentColor;
-  -webkit-mask-repeat:no-repeat;
-  -webkit-mask-position:center;
-  -webkit-mask-size:contain;
-  mask-repeat:no-repeat;
-  mask-position:center;
-  mask-size:contain;
-}
-.dock [data-nav="inicio"] .dock-icon::before{
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5%2012%204l9%207.5v7A1.5%201.5%200%200%201%2019.5%2020h-15A1.5%201.5%200%200%201%203%2018.5z%22%2F%3E%3Cpath%20d%3D%22M9%2020v-6h6v6%22%2F%3E%3C%2Fsvg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011.5%2012%204l9%207.5v7A1.5%201.5%200%200%201%2019.5%2020h-15A1.5%201.5%200%200%201%203%2018.5z%22%2F%3E%3Cpath%20d%3D%22M9%2020v-6h6v6%22%2F%3E%3C%2Fsvg%3E");
-}
-.dock [data-nav="proyectos"] .dock-icon::before{
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%207V5a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M3%2012h18%22%2F%3E%3C%2Fsvg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%207V5a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M3%2012h18%22%2F%3E%3C%2Fsvg%3E");
-}
-.dock [data-nav="escritura"] .dock-icon::before{
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L19%209a2.1%202.1%200%200%200-3-3L5%2017z%22%2F%3E%3Cpath%20d%3D%22m14.5%207.5%203%203%22%2F%3E%3C%2Fsvg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L19%209a2.1%202.1%200%200%200-3-3L5%2017z%22%2F%3E%3Cpath%20d%3D%22m14.5%207.5%203%203%22%2F%3E%3C%2Fsvg%3E");
-}
-.dock [data-nav="enlaces"] .dock-icon::before{
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a4.5%204.5%200%200%200%206.4.1l2-2a4.5%204.5%200%200%200-6.4-6.4l-1.1%201.1%22%2F%3E%3Cpath%20d%3D%22M14%2011a4.5%204.5%200%200%200-6.4-.1l-2%202A4.5%204.5%200%200%200%2012%2019.3l1.1-1.1%22%2F%3E%3C%2Fsvg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a4.5%204.5%200%200%200%206.4.1l2-2a4.5%204.5%200%200%200-6.4-6.4l-1.1%201.1%22%2F%3E%3Cpath%20d%3D%22M14%2011a4.5%204.5%200%200%200-6.4-.1l-2%202A4.5%204.5%200%200%200%2012%2019.3l1.1-1.1%22%2F%3E%3C%2Fsvg%3E");
-}
-.dock button.is-active .dock-icon{
-  background:color-mix(in srgb,var(--accent) 18%,transparent);
-}
-.dock .dock-label{
-  font-size:9.5px;
-  line-height:1.1;
-  font-weight:650;
-}
-html[data-theme="dark"] .dock button{
-  color:#c7c7cc;
-}
-html[data-theme="dark"] .dock button.is-active{
-  color:#64b5ff;
-}
-html[data-theme="dark"] .dock button.is-active .dock-icon{
-  background:rgba(41,151,255,.18);
-}
-body{
-  padding-bottom:calc(92px + env(safe-area-inset-bottom));
-}
-@media(max-width:620px){
-  .dock{width:min(calc(100% - 44px),390px)}
-  .site-footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-}
-
-
-/* Fix: use the actual Hugeicons images in the bottom pill.
-   External WEBP files are not reliable as CSS masks on every browser. */
-.dock-icon::before{
-  content:none!important;
-  display:none!important;
-}
-.dock-icon .hicon{
-  display:block!important;
-  width:20px!important;
-  height:20px!important;
-  object-fit:contain;
-  opacity:.82;
-}
-html[data-theme="sakura"] .dock-icon .hicon{
-  filter:none!important;
-}
-html[data-theme="dark"] .dock-icon .hicon{
-  filter:brightness(0) invert(1)!important;
-  opacity:.78;
-}
-.dock button.is-active .dock-icon .hicon{
-  opacity:1;
-}
-
-
-/* Sakura theme */
-html[data-theme="sakura"] body{
-  background:
-    radial-gradient(circle at 12% 4%,rgba(255,190,214,.24),transparent 22rem),
-    radial-gradient(circle at 92% 22%,rgba(244,169,199,.16),transparent 24rem),
-    var(--bg);
-}
-html[data-theme="sakura"] .topbar{
-  background:transparent;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
-  box-shadow:none;
-}
-html[data-theme="sakura"] .theme-btn,
-html[data-theme="sakura"] .profile-contact-links a,
-html[data-theme="sakura"] .book-card,
-html[data-theme="sakura"] .trajectory-card,
-html[data-theme="sakura"] .project,
-html[data-theme="sakura"] .links-card{
-  border-color:rgba(178,93,128,.16);
-}
-html[data-theme="sakura"] .project,
-html[data-theme="sakura"] .links-card,
-html[data-theme="sakura"] .trajectory-card,
-html[data-theme="sakura"] .book-card{
-  background:linear-gradient(180deg,rgba(255,245,249,.94),rgba(255,238,245,.94));
-}
-html[data-theme="sakura"] .dock{
-  background:rgba(255,247,250,.90);
-  border-color:rgba(178,93,128,.14);
-  box-shadow:0 10px 30px rgba(126,57,86,.10);
-}
-html[data-theme="sakura"] .dock button{
-  color:#8b6c79;
-}
-html[data-theme="sakura"] .dock button.is-active{
-  color:#c43f79;
-}
-html[data-theme="sakura"] .dock button.is-active .dock-icon{
-  background:rgba(216,79,136,.13);
-}
-html[data-theme="sakura"] .hicon{
-  filter:none!important;
-  opacity:.76;
-}
-.theme-sakura-glyph{
-  display:none!important;
-}
-html[data-theme="sakura"] .verified-icon{
-  color:#d84f88;
-}
-html[data-theme="sakura"] .kicker,
-html[data-theme="sakura"] .section-title a,
-html[data-theme="sakura"] .book-copy .book-cta{
-  color:#c43f79;
-}
-
-
 .icon-mask{display:inline-block;background:currentColor;filter:none!important;opacity:.82;-webkit-mask:var(--icon-mask) center/contain no-repeat;mask:var(--icon-mask) center/contain no-repeat}
-.icon-mail{--icon-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m4%207%208%206%208-6%22%2F%3E%3C%2Fsvg%3E")}
-.icon-telegram{--icon-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.49811%2015L16.9981%207.5%22%2F%3E%3Cpath%20d%3D%22M8.00634%207.67888L15.327%204.21881C18.3688%202.78111%2019.8897%202.06226%2020.8598%202.78341C21.8299%203.50455%2021.5527%205.14799%2020.9984%208.43486L20.0435%2014.0968C19.6811%2016.246%2019.4998%2017.3205%2018.6989%2017.7891C17.8979%2018.2577%2016.8574%2017.8978%2014.7765%2017.178L8.41077%2014.9762C4.51917%2013.6301%202.57337%2012.9571%202.50019%2011.6365C2.427%2010.3159%204.28678%209.43692%208.00634%207.67888Z%22%2F%3E%3Cpath%20d%3D%22M9.49811%2015.5V17.7274C9.49811%2020.101%209.49811%2021.2878%2010.2083%2021.4771C10.9185%2021.6663%2011.6664%2020.6789%2013.1622%2018.7039L13.9981%2017.5%22%2F%3E%3C%2Fsvg%3E")}
-.icon-globe{--icon-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203c2.2%202.4%203.3%205.4%203.3%209S14.2%2018.6%2012%2021C9.8%2018.6%208.7%2015.6%208.7%2012S9.8%205.4%2012%203Z%22%2F%3E%3C%2Fsvg%3E")}
-.icon-sun{--icon-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2M12%2020v2M4.93%204.93l1.42%201.42M17.65%2017.65l1.42%201.42M2%2012h2M20%2012h2M4.93%2019.07l1.42-1.42M17.65%206.35l1.42-1.42%22%2F%3E%3C%2Fsvg%3E")}
-.icon-moon{--icon-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.5%2015.4A8.5%208.5%200%200%201%208.6%203.5%208.5%208.5%200%201%200%2020.5%2015.4Z%22%2F%3E%3C%2Fsvg%3E")}
-
-
-/* 2026-10-04 visual fixes: reliable inline dock icons, themed Telegram, tighter profile placement */
-.dock-icon::before{content:none!important;display:none!important}
-.dock-svg{
-  width:20px;
-  height:20px;
-  display:block;
-  color:currentColor;
-  flex:none;
-}
-/* Telegram uses the same neutral icon treatment as the rest of the interface.
-   Only the quick-contact pill keeps the themed accent. */
-.profile-contact-links .icon-telegram{color:inherit!important}
-.link-row .icon-telegram{color:inherit!important}
-.telegram-item .latest-source{color:var(--faint)!important}
-.hero{padding-top:14px}
-@media(max-width:620px){
-  .hero{padding-top:6px}
-}
-
 /* Hugeicons Stroke Rounded — official free SVGs, embedded locally in CSS */
 .icon-handshake{--icon-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M14.5%208.49951C13.6329%208.93304%2011.1118%209.66731%208.63166%209.5941C7.98001%209.57486%207.5%209.01526%207.5%208.36333C7.5%207.83928%207.81029%207.36341%208.28079%207.13264C9.28416%206.64049%2010.867%205.81798%2012.2709%205.05868C13.1233%204.5977%2013.5495%204.3672%2013.8726%204.25809C14.7383%203.96573%2015.4351%203.95453%2016.3097%204.21893C16.6362%204.3176%2017.0283%204.51365%2017.8124%204.90573L18.7167%205.35787C18.7884%205.39372%2018.8243%205.41165%2018.861%205.42651C18.9555%205.46475%2019.0553%205.48831%2019.1569%205.49637C19.1964%205.49951%2019.2365%205.49951%2019.3167%205.49951C19.9522%205.49951%2020.2699%205.49951%2020.5302%205.57107C21.2102%205.75804%2021.7415%206.28929%2021.9284%206.96928C22%207.22956%2022%207.5473%2022%208.18279V13.7138C22%2014.4239%2021.4244%2014.9995%2020.7143%2014.9995C20.5752%2014.9995%2020.4398%2015.0446%2020.3286%2015.1281L20%2015.3745C19.3066%2015.8945%2018.9599%2016.1546%2018.5624%2016.3051C18.4871%2016.3336%2018.4108%2016.359%2018.3335%2016.3814C17.9251%2016.4995%2017.4917%2016.4995%2016.625%2016.4995H14%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M14.5%208.49902L17.5713%2011.9775C18.0912%2012.5494%2018.0703%2013.4287%2017.5238%2013.9752C16.9584%2014.5407%2016.0416%2014.5407%2015.4762%2013.9752C16.0285%2014.5275%2016.0523%2015.4467%2015.5%2015.999C14.9477%2016.5513%2014.0523%2016.5513%2013.5%2015.999L13%2015.499C13.5523%2016.0513%2013.5523%2016.9467%2013%2017.499C12.4477%2018.0513%2011.5523%2018.0513%2011%2017.499C11.5523%2018.0513%2011.5523%2018.9467%2011%2019.499L10.9393%2019.5597C10.658%2019.841%2010.2765%2019.999%209.87868%2019.999H9.75C9.26978%2019.999%208.80923%2019.8083%208.46967%2019.4687L4.41421%2015.4132C4.149%2015.148%203.78929%2014.999%203.41421%2014.999C2.63317%2014.999%202%2014.3659%202%2013.5848L2%209.49902C2%207.61341%202%206.6706%202.58579%206.08481C3.17157%205.49902%204.11438%205.49902%206%205.49902L11%205.49902%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E")}
 .icon-home{--icon-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M3%2011.9896V14.5C3%2017.7998%203%2019.4497%204.02513%2020.4749C5.05025%2021.5%206.70017%2021.5%2010%2021.5H14C17.2998%2021.5%2018.9497%2021.5%2019.9749%2020.4749C21%2019.4497%2021%2017.7998%2021%2014.5V11.9896C21%2010.3083%2021%209.46773%2020.6441%208.74005C20.2882%208.01237%2019.6247%207.49628%2018.2976%206.46411L16.2976%204.90855C14.2331%203.30285%2013.2009%202.5%2012%202.5C10.7991%202.5%209.76689%203.30285%207.70242%204.90855L5.70241%206.46411C4.37533%207.49628%203.71179%208.01237%203.3559%208.74005C3%209.46773%203%2010.3083%203%2011.9896Z%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E")}
@@ -946,49 +35,161 @@ html[data-theme="sakura"] .book-copy .book-cta{
 .icon-globe{--icon-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cpath%20d%3D%22M8%2012C8%2018%2012%2022%2012%2022C12%2022%2016%2018%2016%2012C16%206%2012%202%2012%202C12%202%208%206%208%2012Z%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M21%2015H3%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M21%209H3%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E")}
 .icon-sun{--icon-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M17%2012C17%2014.7614%2014.7614%2017%2012%2017C9.23858%2017%207%2014.7614%207%2012C7%209.23858%209.23858%207%2012%207C14.7614%207%2017%209.23858%2017%2012Z%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cpath%20d%3D%22M12%202V3.5M12%2020.5V22M19.0708%2019.0713L18.0101%2018.0106M5.98926%205.98926L4.9286%204.9286M22%2012H20.5M3.5%2012H2M19.0713%204.92871L18.0106%205.98937M5.98975%2018.0107L4.92909%2019.0714%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E")}
 .icon-moon{--icon-mask:url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M21.5%2014.0784C20.3003%2014.7189%2018.9301%2015.0821%2017.4751%2015.0821C12.7491%2015.0821%208.91792%2011.2509%208.91792%206.52485C8.91792%205.06986%209.28105%203.69968%209.92163%202.5C5.66765%203.49698%202.5%207.31513%202.5%2011.8731C2.5%2017.1899%206.8101%2021.5%2012.1269%2021.5C16.6849%2021.5%2020.503%2018.3324%2021.5%2014.0784Z%22%20stroke%3D%22%23141B34%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E")}
-.dock-icon .icon-mask{
-  display:block!important;
-  width:20px!important;
-  height:20px!important;
-  color:currentColor;
-  filter:none!important;
-  opacity:.82;
+:root{color-scheme:dark;--bg:#000;--fg:#f5f5f7;--muted:#adb0bb;--card:#121214;--edge:#ffffff1f;--accent:#82baff;--wash:#75adff20;--glass:#151518ed}
+[data-theme=sakura]{color-scheme:light;--bg:#fff8fa;--fg:#271d24;--muted:#6e5d66;--card:white;--edge:#33122b1a;--accent:#a63968;--wash:#dc558419;--glass:#fffafbed}
+*{box-sizing:border-box}
+[hidden],.theme-sakura-glyph,.book-copy small,.section-title p{display:none}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.018em;padding:0 20px 36px}
+a,button{color:inherit;text-decoration:none;transition:background .2s,color .2s,transform .2s,border-color .2s}
+button{cursor:pointer;font:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:active,a:active{transform:scale(.98)}
+img{display:block;object-fit:cover}
+.hicon{width:20px;height:20px}
+.shell,.topbar,.site-footer{max-width:880px;margin:auto}
+.topbar,.brand,.dock,.dock button,.profile-contact-links,.profile-contact-links a,.section-title,.site-metric,.site-footer,.project,.row,.latest-item,.project-title{display:flex;align-items:center;gap:10px}
+.topbar{height:84px}
+.brand{font-size:18px;font-weight:720;letter-spacing:-.045em;margin-right:auto}
+.brand-logo{width:34px;border-radius:10px}
+.theme-btn,#lang{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge);font-size:13px;font-weight:650;background:var(--card)}
+.dock{position:absolute;top:19px;left:50%;transform:translateX(-50%);padding:4px;border:1px solid var(--edge);border-radius:32px;background:var(--glass);backdrop-filter:blur(18px);gap:2px;z-index:3}
+.dock button{justify-content:center;gap:7px;border-radius:24px;color:var(--muted);font-size:13px;font-weight:560;padding:9px 15px}
+.dock-icon{display:flex}
+.dock .hicon{width:17px;height:17px}
+.dock .is-active{color:var(--accent);background:var(--wash)}
+.hero{position:relative;padding:56px 0 48px 172px}
+.profile-block{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.avatar{position:absolute;left:6px;top:62px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;box-shadow:0 0 80px var(--wash)}
+.profile-name{display:flex;align-items:center;gap:9px;font-size:38px;line-height:1.15;letter-spacing:-.055em}
+.verified-icon{display:block;width:22px;color:var(--accent)}
+.profile-handle,.profile-description,small,.subhead p,.writing-hero p,.timeline p,.writing-note,.site-footer,.site-metric{color:var(--muted)}
+.role,.profile-description{width:100%}
+.role{font-size:18px;font-weight:580;margin:6px 0 2px}
+.profile-description{max-width:580px;text-wrap:pretty}
+.profile-contact-links{margin-top:22px}
+.profile-contact-links a{font-size:14px;font-weight:600;min-height:44px;padding:0 20px;border:1px solid var(--edge);border-radius:28px}
+.profile-contact-links a:first-child{background:var(--fg);color:var(--bg)}
+.spot,.grid .project,.writing-card{border-radius:24px;border:1px solid var(--edge);overflow:hidden}
+.spot{display:grid;position:relative;gap:5px;padding:30px 42% 30px 36px;background:radial-gradient(ellipse 48% 160% at 75% 100%,#525cff69,transparent),linear-gradient(110deg,var(--card),var(--wash));color:var(--muted)}
+.spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s;filter:drop-shadow(0 8px 18px #0004)}
+.spot strong{color:var(--fg);font-size:32px;letter-spacing:-.05em;line-height:1.3}
+.kicker,.subhead .kicker,.writing-hero .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.spot b,.section-title a,.book-cta{color:var(--accent);font-size:14px;font-weight:600}
+.spot b{margin-top:12px}
+.section,.grid+h3{margin-top:42px}
+.section-title{justify-content:space-between}
+h3{font-size:24px;letter-spacing:-.045em;line-height:1.25}
+.section-title,h3+.project-list,h3+.trajectory-card{padding:0 0 14px}
+.latest-item,.project-list .project,.row{padding:19px 0;border-top:1px solid var(--edge);gap:16px}
+.latest-item:after,.project:after,.row:after{content:'↗';margin-left:auto;font-size:20px;color:var(--muted)}
+.latest-source,.project-logo,.row-icon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--card)}
+.latest-source img,.project-logo img,.row-icon img{width:100%;height:100%;min-height:0}
+.telegram-item .latest-source{background:var(--wash);color:var(--accent)}
+.latest-copy strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.latest-copy strong,.row strong,.project strong{font-weight:630;line-height:1.4}
+small{display:block;font-size:14px;margin-top:4px}
+.site-metric,.site-footer{font-size:12px;justify-content:center;margin-top:34px;gap:7px}
+.site-metric-eye,.site-footer-logo{width:17px;border-radius:5px}
+.subhead{padding:54px 0 32px}
+h2{font-size:clamp(36px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin:8px 0 12px}
+.grid,.books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid .project{--tint:#6264ff38;position:relative;flex-direction:column;align-items:start;padding:26px;background:radial-gradient(ellipse at top left,var(--tint),transparent 75%),var(--card)}
+.grid .project:nth-child(2){--tint:#f5b03a30}
+.grid .project:nth-child(3){--tint:#157aff40}
+.grid .project:nth-child(4){--tint:#8796ae40}
+.grid .project:after{position:absolute;right:24px;top:23px}
+.grid strong{font-size:22px;letter-spacing:-.035em}
+.grid .project-logo{width:58px;height:58px;margin-bottom:10px}
+.grid small{font-size:15px}
+.project-badge{font-size:11px;padding:2px 8px;border-radius:14px;background:var(--wash);color:var(--accent)}
+.writing-card{padding:36px;text-align:center;background:radial-gradient(ellipse at 25% 54%,#d9963730,transparent 42%),radial-gradient(ellipse at 75% 54%,#d935ae33,transparent 42%),var(--card)}
+.writing-hero h2{font-family:Georgia,serif;font-weight:500}
+.books-grid{max-width:490px;margin:32px auto;gap:32px}
+.book-cover{width:100%;max-width:178px;aspect-ratio:2/3;margin:0 auto 16px;border-radius:5px 12px 12px 5px;box-shadow:0 12px 28px #0004;transition:transform .3s}
+.book-copy>*:not(small){display:block}
+.rank{font-size:19px;margin-bottom:6px}
+.writing-note{font-size:14px}
+.timeline{list-style:none;border-left:1px solid var(--edge);margin:12px 0 50px 7px;padding:0 0 0 28px}
+.timeline li{position:relative;margin-bottom:28px}
+.timeline li:before{content:'';position:absolute;left:-34px;top:9px;background:var(--accent);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 5px var(--wash)}
+.timeline strong{font-size:20px;letter-spacing:-.04em}
+.timeline p{max-width:620px}
+.collabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:var(--edge);gap:1px}
+.collabs span{padding:22px 4px;text-align:center;font-weight:650;letter-spacing:-.035em;background:var(--card);color:var(--muted)}
+@media(hover:hover){
+ .spot:hover img{transform:rotate(7deg) translateY(-5px)}
+ .book-card:hover img,.grid .project:hover{transform:translateY(-4px)}
+ .project:hover,.latest-item:hover,.row:hover,.dock button:hover,.brand:hover{color:var(--accent)}
+ .profile-contact-links a:hover,.grid .project:hover,.spot:hover,button:hover{border-color:var(--accent)}
 }
-.dock button.is-active .dock-icon .icon-mask{opacity:1}
-
-/* Telegram ID project badge */
-.project-title{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  flex-wrap:wrap;
+@media(max-width:840px){
+ body{padding-bottom:calc(115px + env(safe-area-inset-bottom))}
+ .topbar{height:70px}
+ .dock{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(420px,100% - 24px);box-shadow:0 6px 22px #0002}
+ .dock button{flex:1;flex-direction:column;padding:7px 0;gap:3px;font-size:clamp(10px,3vw,12px)}
+ .dock .hicon{width:21px;height:21px}
+ .hero{padding-top:32px}
+ .avatar{top:44px}
 }
-.project-badge{
-  display:inline-flex;
-  align-items:center;
-  min-height:18px;
-  padding:2px 7px;
-  border-radius:999px;
-  background:var(--accentSoft);
-  color:var(--accent);
-  font-size:9px;
-  line-height:1;
-  font-weight:750;
-  letter-spacing:.01em;
-  white-space:nowrap;
+@media(max-width:620px){
+ .hero{padding:22px 0 34px;text-align:center}
+ .profile-block{flex-direction:column;gap:3px}
+ .profile-name{font-size:33px}
+ .avatar{position:static;width:112px;height:112px;margin-bottom:17px}
+ .profile-handle{font-size:14px}
+ .profile-description{font-size:15px;line-height:1.6}
+ .role{font-size:16px}
+ .profile-contact-links{justify-content:center}
+ .profile-contact-links a{padding:0 14px;gap:6px;font-size:13px}
+ .spot{padding:23px 38% 23px 20px;font-size:14px}
+ .spot strong{font-size:25px}
+ .spot img{width:39%;right:-5%;top:34px}
+ .spot .kicker{font-size:10px}
+ .section{margin-top:32px}
+ h3{font-size:20px}
+ .section-title a,.book-cta{font-size:12px}
+ .latest-item,.project-list .project{gap:11px;font-size:15px}
+ .latest-source{width:36px;height:36px}
+ .subhead{padding:30px 0 24px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .grid .project{padding:21px}
+ .grid .project-logo{width:48px;height:48px;margin:0}
+ .writing-card{padding:25px 16px}
+ .books-grid{gap:16px}
+ .collabs{grid-template-columns:repeat(2,1fr);font-size:14px}
+ .collabs span:last-child{grid-column:1/-1}
 }
-
-/* All project logos use a fully circular mask, including branded exceptions. */
-.project-logo, .project-logo.mi-ecoflow{border-radius:50%}
-.project-logo img, .project-logo.rocla img, .project-logo.vpn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ .panel{animation:enter .25s ease-out}
+ @keyframes enter{from{opacity:0;transform:translateY(6px)}}
+ ::view-transition-old(root){animation:none}
+ ::view-transition-new(root){animation:reveal .38s ease-out}
+ @keyframes reveal{from{clip-path:circle(0 at var(--x) 36px)}to{clip-path:circle(150vmax at var(--x) 36px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-padding-bottom:108px}
+.brand-logo,.site-footer-logo{aspect-ratio:1}
+.avatar,.book-cover,.project-logo,.latest-source,.spot img{background-color:var(--wash)}
+.spot img{border-radius:12% / 6%}
+.project-logo img,.latest-source img,.row-icon img{aspect-ratio:1}
+.latest-copy,.project>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){
+ .profile-contact-links a{font-size:12px;padding:0 11px}
+ .spot{padding-left:15px}
+ .spot strong{font-size:22px}
+ .spot img{top:48px}
+ .section-title h3{font-size:18px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#inicio" data-go="inicio" aria-label="Roclahy, inicio">
-    <img class="brand-logo" src="/assets/roclahy-logo.webp" alt="" aria-hidden="true">
+    <img class="brand-logo" loading="eager" src="/assets/roclahy-logo.webp" alt="" aria-hidden="true">
     <span>Roclahy</span>
   </a>
+  <button id="lang" type="button">EN</button>
   <button class="theme-btn" id="themeButton" type="button" aria-label="Cambiar a tema Sakura" title="Cambiar a tema Sakura" data-next-theme="sakura">
     <span class="hicon icon-mask icon-moon" id="themeIcon" aria-hidden="true"></span>
     <span class="theme-sakura-glyph" aria-hidden="true">🌸</span>
@@ -999,28 +200,37 @@ html[data-theme="sakura"] .book-copy .book-cta{
   <section class="panel" data-panel="inicio">
     <div class="hero">
       <div class="profile-block">
-        <img class="avatar" src="https://cdn2.lnk.bi/profilepics/-1575227_20260705643.jpg" alt="Rosanna" width="82" height="82" fetchpriority="high" decoding="async">
-        <div class="profile-name">
+        <img class="avatar" loading="eager" src="https://cdn2.lnk.bi/profilepics/-1575227_20260705643.jpg" alt="Rosanna" width="82" height="82" fetchpriority="high" decoding="async">
+        <h1 class="profile-name">
           <span>Rosanna</span>
           <span class="verified-badge" aria-label="Insignia simbólica" title="Insignia simbólica">
             <svg class="verified-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.01 2.011a3.2 3.2 0 0 1 2.113 .797l.154 .145l.698 .698a1.2 1.2 0 0 0 .71 .341l.135 .008h1a3.2 3.2 0 0 1 3.195 3.018l.005 .182v1c0 .27 .092 .533 .258 .743l.09 .1l.697 .698a3.2 3.2 0 0 1 .147 4.382l-.145 .154l-.698 .698a1.2 1.2 0 0 0 -.341 .71l-.008 .135v1a3.2 3.2 0 0 1 -3.018 3.195l-.182 .005h-1a1.2 1.2 0 0 0 -.743 .258l-.1 .09l-.698 .697a3.2 3.2 0 0 1 -4.382 .147l-.154 -.145l-.698 -.698a1.2 1.2 0 0 0 -.71 -.341l-.135 -.008h-1a3.2 3.2 0 0 1 -3.195 -3.018l-.005 -.182v-1a1.2 1.2 0 0 0 -.258 -.743l-.09 -.1l-.697 -.698a3.2 3.2 0 0 1 -.147 -4.382l.145 -.154l.698 -.698a1.2 1.2 0 0 0 .341 -.71l.008 -.135v-1l.005 -.182a3.2 3.2 0 0 1 3.013 -3.013l.182 -.005h1a1.2 1.2 0 0 0 .743 -.258l.1 -.09l.698 -.697a3.2 3.2 0 0 1 2.269 -.944zm3.697 7.282a1 1 0 0 0 -1.414 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/>
             </svg>
           </span>
-        </div>
+        </h1>
         <div class="profile-handle">@roclahy</div>
-        <p class="profile-description" data-i18n="profile_description">Fundadora y CEO de RoCla™. Lidero la estrategia tecnológica y la dirección de productos digitales. Creadora de contenido desde 2019, con millones de lectores. Leo de agosto.</p>
+        <p class="role" data-i18n="role">Fundadora y CEO de RoCla™</p>
+        <p class="profile-description" data-i18n="profile_description">Dirijo el diseño y la estrategia de productos digitales. Desde 2019 escribo sobre tecnología para millones de lectores. Leo de agosto.</p>
       </div>
       <div class="profile-contact-links" aria-label="Contacto rápido">
+        <a href="#proyectos" data-go="proyectos"><span data-i18n="explore">Ver proyectos</span> →</a>
         <a href="https://t.me/fundadora" target="_blank" rel="noopener">
           <span class="hicon icon-mask icon-telegram" aria-hidden="true"></span>
           <span data-i18n="telegram">Telegram</span>
         </a>
       </div>
     </div>
+    <a class="spot" href="https://roclaussd.roclahy.com/" target="_blank" rel="noopener">
+      <span class="kicker" data-i18n="featured">Proyecto destacado</span>
+      <strong>RoCla USSD</strong>
+      <span data-i18n="spot">Consulta tu saldo, gestiona tus planes y monitorea la red de Cubacel.</span>
+      <b data-i18n="see">Conocer la app ↗</b>
+      <img src="https://roclaussd.roclahy.com/assets/mockups/v2/inicio.webp" alt="" width="620" height="1329">
+    </a>
     <div class="section latest-section">
       <div class="section-title latest-title">
-        <div><h3 data-i18n="latest_title">Último en Roclahy</h3><p data-i18n="latest_subtitle">Publicaciones más recientes</p></div>
+        <div><h3 data-i18n="latest_title">Último en Roclahy</h3></div><a href="https://roclahy.com/" data-i18n="all">Ver todas ↗</a>
       </div>
 
       <div class="latest-feed" id="latestFeed">
@@ -1029,13 +239,13 @@ html[data-theme="sakura"] .book-copy .book-cta{
             <span class="hicon icon-mask icon-telegram" aria-hidden="true"></span>
           </span>
           <span class="latest-copy">
-            <strong id="latestTelegramText">Ver la publicación más reciente</strong>
+            <strong id="latestTelegramText" data-i18n="recent_post">Ver la publicación más reciente</strong>
             <small id="latestTelegramMeta">@fundadora</small>
           </span>
         </a>
 
         <a class="latest-item" id="latestArticle1" href="https://roclahy.com/la-pantalla-de-tu-ecoflow-se-ve-cada-vez-mas-tenue-esta-es-la-solucion" target="_blank" rel="noopener">
-          <span class="latest-source">Roclahy.com</span>
+          <span class="latest-source"><img src="/assets/roclahy-com-logo.webp" alt="Roclahy.com"></span>
           <span class="latest-copy">
             <strong>¿La pantalla de tu EcoFlow se ve cada vez más tenue? Esta es la solución</strong>
             <small data-i18n="recent_article">Artículo reciente</small>
@@ -1043,7 +253,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
         </a>
 
         <a class="latest-item" id="latestArticle2" href="https://roclahy.com/muse-desde-cuba-mi-experiencia-con-el-agente-de-ia-de-meta-y-como-conseguir-1000-millones-de-tokens-gratis" target="_blank" rel="noopener">
-          <span class="latest-source">Roclahy.com</span>
+          <span class="latest-source"><img src="/assets/roclahy-com-logo.webp" alt="Roclahy.com"></span>
           <span class="latest-copy">
             <strong>Muse desde Cuba: mi experiencia con el agente de IA de Meta y cómo conseguir 1.000 millones de tokens gratis</strong>
             <small data-i18n="recent_article">Artículo reciente</small>
@@ -1066,57 +276,57 @@ html[data-theme="sakura"] .book-copy .book-cta{
 
   <section class="panel" data-panel="proyectos" hidden>
     <div class="subhead">
-      <p class="kicker" data-i18n="projects_kicker">Selección</p>
+      <p class="kicker" data-i18n="projects_kicker">RoCla™</p>
       <h2 data-i18n="projects_title">Proyectos</h2>
-      <p data-i18n="projects_intro">Una selección de proyectos en los que trabajo.</p>
+      <p data-i18n="projects_intro">Una selección de las herramientas que he ayudado a crear.</p>
     </div>
-    <div class="project-list">
-      <a class="project" href="https://speedcopy.roclahy.com/" target="_blank" rel="noopener" aria-label="SpeedCopy">
-        <span class="project-logo speedcopy"><img src="data:image/webp;base64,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" alt="Logo de SpeedCopy" width="50" height="50" loading="eager" decoding="async"></span>
-        <span><span class="project-title"><strong>SpeedCopy</strong><span class="project-badge" data-i18n="project_new">Nuevo</span></span><small data-i18n="project_speedcopy">Programa para Windows que copia y mueve archivos mucho más rápido, con cola de trabajos y pausa.</small></span>
+    <div class="grid">
+<a class="project" href="https://roclaussd.roclahy.com/" target="_blank" rel="noopener">
+        <span class="project-logo rocla"><img src="https://roclaussd.roclahy.com/assets/logo.svg?v=20260904-43" alt="Logo de RoCla USSD" loading="lazy" decoding="async" fetchpriority="high"></span>
+        <span><strong>RoCla USSD</strong><small data-i18n="project_ussd">Una app Android ligera para gestionar tu línea Cubacel: planes, consultas, red y seguridad.</small></span>
       </a>
-      <a class="project" href="https://notas.roclahy.com/" target="_blank" rel="noopener" aria-label="Notas">
-        <span class="project-logo notas"><img src="https://notas.roclahy.com/logo.webp" alt="Logo de Notas" width="50" height="50" loading="eager" decoding="async"></span>
-        <span><span class="project-title"><strong>Notas</strong></span><small data-i18n="project_notas">Aplicación gratuita y de código abierto de Notas para Android, ligera, minimalista y con cifrado.</small></span>
-      </a>
-      <a class="project" href="https://miecoflow.roclahy.com/" target="_blank" rel="noopener" aria-label="Mi EcoFlow">
+<a class="project" href="https://miecoflow.roclahy.com/" target="_blank" rel="noopener" aria-label="Mi EcoFlow">
         <span class="project-logo mi-ecoflow"><img src="/assets/mi-ecoflow-logo.webp?v=20261209" alt="Logo de Mi EcoFlow" width="50" height="50" loading="lazy" decoding="async"></span>
         <span><span class="project-title"><strong>Mi EcoFlow</strong></span><small data-i18n="project_mi_ecoflow">Gestiona tu estación EcoFlow mediante Bluetooth, sin necesidad de Internet.</small></span>
       </a>
-      <a class="project" href="https://t.me/ArgosSecurity_bot" target="_blank" rel="noopener">
-        <span class="project-logo argos"><img src="assets/argos-logo.webp" alt="Logo de ARGOS Security" width="50" height="50" loading="eager" decoding="async"></span>
+<a class="project" href="https://vpn.roclahy.com" target="_blank" rel="noopener">
+        <span class="project-logo vpn"><img src="/assets/roclavpn-logo.webp?v=20261209" alt="Logo de RoCla VPN" width="42" height="42" decoding="async" loading="lazy" decoding="async"></span>
+        <span><strong>RoCla VPN</strong><small data-i18n="project_vpn">Una VPN multiprotocolo pensada para Cuba, con herramientas contra bloqueos, censura y anuncios.</small></span>
+      </a>
+<a class="project" href="https://t.me/ArgosSecurity_bot" target="_blank" rel="noopener">
+        <span class="project-logo argos"><img src="assets/argos-logo.webp" alt="Logo de ARGOS Security" width="50" height="50" loading="lazy" decoding="async"></span>
         <span>
           <span class="project-title"><strong>ARGOS Security</strong></span>
-          <small data-i18n="project_argos">Protege grupos y canales de Telegram con AntiRaid, CAPTCHA, moderación automática y configuración asistida por ASTRA IA.</small>
+          <small data-i18n="project_argos">Moderación automática y protección contra ataques en grupos y canales de Telegram.</small>
         </span>
+      </a></div>
+    <h3 data-i18n="other">Otros proyectos</h3>
+    <div class="project-list"><a class="project" href="https://speedcopy.roclahy.com/" target="_blank" rel="noopener" aria-label="SpeedCopy">
+        <span class="project-logo speedcopy"><img src="data:image/webp;base64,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" alt="Logo de SpeedCopy" width="50" height="50" loading="lazy" decoding="async"></span>
+        <span><span class="project-title"><strong>SpeedCopy</strong><span class="project-badge" data-i18n="project_new">Nuevo</span></span><small data-i18n="project_speedcopy">Programa para Windows que copia y mueve archivos mucho más rápido, con cola de trabajos y pausa.</small></span>
       </a>
-      <a class="project" href="https://proxy.roclahy.com" target="_blank" rel="noopener">
+<a class="project" href="https://notas.roclahy.com/" target="_blank" rel="noopener" aria-label="Notas">
+        <span class="project-logo notas"><img src="https://notas.roclahy.com/logo.webp" alt="Logo de Notas" width="50" height="50" loading="lazy" decoding="async"></span>
+        <span><span class="project-title"><strong>Notas</strong></span><small data-i18n="project_notas">Aplicación gratuita y de código abierto de Notas para Android, ligera, minimalista y con cifrado.</small></span>
+      </a>
+<a class="project" href="https://proxy.roclahy.com" target="_blank" rel="noopener">
         <span class="project-logo rocla-proxy"><img src="/assets/rocla-proxy-logo.webp" alt="Logo de RoCla Proxy" width="50" height="50" loading="lazy" decoding="async"></span>
         <span>
           <span class="project-title"><strong>RoCla Proxy</strong></span>
           <small data-i18n="project_rocla_proxy">Proxy WEB personal para Telegram. Rápido, privado y fácil de administrar.</small>
         </span>
       </a>
-      <a class="project" href="https://t.me/verifytgid_bot" target="_blank" rel="noopener">
+<a class="project" href="https://t.me/verifytgid_bot" target="_blank" rel="noopener">
         <span class="project-logo telegram-id"><img src="/assets/telegram-id-logo-20261005-v2.webp" alt="Logo de Telegram ID" width="50" height="50" loading="lazy" decoding="async"></span>
         <span>
           <span class="project-title"><strong>Telegram ID</strong></span>
           <small data-i18n="project_telegram_id">Un bot gratuito y sin anuncios para consultar rápidamente el ID de usuarios, bots, grupos y canales en Telegram.</small>
         </span>
       </a>
-      <a class="project" href="https://roclaussd.roclahy.com/" target="_blank" rel="noopener">
-        <span class="project-logo rocla"><img src="https://roclaussd.roclahy.com/assets/logo.svg?v=20260904-43" alt="Logo de RoCla USSD" loading="eager" decoding="async" fetchpriority="high"></span>
-        <span><strong>RoCla USSD</strong><small data-i18n="project_ussd">Una app Android ligera para gestionar tu línea Cubacel: planes, consultas, red y seguridad.</small></span>
-      </a>
-      <a class="project" href="https://vpn.roclahy.com" target="_blank" rel="noopener">
-        <span class="project-logo vpn"><img src="/assets/roclavpn-logo.webp?v=20261209" alt="Logo de RoCla VPN" width="42" height="42" decoding="async" loading="lazy" decoding="async"></span>
-        <span><strong>RoCla VPN</strong><small data-i18n="project_vpn">Una VPN multiprotocolo pensada para Cuba, con herramientas contra bloqueos, censura y anuncios.</small></span>
-      </a>
-      <a class="project" href="https://roclahy.com/" target="_blank" rel="noopener">
+<a class="project" href="https://roclahy.com/" target="_blank" rel="noopener">
         <span class="project-logo"><img src="/assets/roclahy-com-logo.webp" alt="Logo de Roclahy.com" loading="lazy" decoding="async"></span>
         <span><strong>Roclahy.com</strong><small data-i18n="project_roclahy">Mi publicación de tecnología, con tutoriales, reseñas, análisis y soluciones para el día a día digital.</small></span>
-      </a>
-    </div>
+      </a></div>
   </section>
 
   <section class="panel" data-panel="escritura" hidden>
@@ -1129,7 +339,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
       <div class="writing-hero">
         <p class="kicker" data-i18n="bebe_kicker">Una historia Wenclair</p>
         <h2>Bebé Addams</h2>
-        <p data-i18n="bebe_desc">Bebé Addams es mi proyecto de ficción dentro del universo de los Addams, con humor oscuro, drama y una historia contada desde mi propia mirada.</p>
+        <p data-i18n="bebe_desc">Una historia de humor oscuro y drama en el universo de los Addams.</p>
         <div class="books-grid">
           <a class="book-card" href="https://www.wattpad.com/story/404172546" target="_blank" rel="noopener">
             <img class="book-cover" src="/assets/bebe-addams-libro-1.webp" alt="Portada de Bebé Addams, libro 1" loading="lazy" decoding="async">
@@ -1141,7 +351,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
           </a>
         </div>
       </div>
-      <div class="writing-note" data-i18n="bebe_note">Bebé Addams llegó al #1 de la categoría Wenclair en Wattpad en español. Actualmente tiene dos libros y una banda sonora para acompañar la lectura.</div>
+      <h3 class="rank" data-i18n="rank">N.º 1 en Wenclair · Wattpad en español</h3><div class="writing-note" data-i18n="bebe_note">Dos libros y una banda sonora para acompañar la lectura.</div>
     </article>
 
     <div class="section">
@@ -1155,11 +365,17 @@ html[data-theme="sakura"] .book-copy .book-cta{
 
   <section class="panel" data-panel="enlaces" hidden>
     <div class="subhead">
-      <p class="kicker" data-i18n="links_kicker">Trayectoria</p>
-      <h2 data-i18n="links_title">Colaboraciones y trayectoria</h2>
-      <p data-i18n="links_intro">Proyectos, comunidades y servicios con los que he colaborado.</p>
+      <p class="kicker" data-i18n="links_kicker">Rosanna</p>
+      <h2 data-i18n="links_title">Mi trayectoria</h2>
+      <p data-i18n="links_intro">De escribir sobre tecnología a dirigir productos digitales.</p>
     </div>
 
+    <ol class="timeline">
+      <li><strong>2019 · Roclahy</strong><p data-i18n="first">Empecé a publicar sobre tecnología. En Roclahy.com comparto tutoriales, análisis y experiencias personales.</p></li>
+      <li><strong>Clientes de ETECSA</strong><p data-i18n="community">Fundé una comunidad que reúne a más de 100 000 personas.</p></li>
+      <li><strong>RoCla™</strong><p data-i18n="founder">Como fundadora y CEO, dirijo la estrategia de producto y participo en el diseño y las pruebas de calidad.</p></li>
+    </ol>
+    <h3 data-i18n="collabs">Colaboraciones</h3>
     <div class="trajectory-card">
       <div class="collabs">
         <span>Fanatictech</span><span>iTecnoGeek</span><span>Lnk.Bio</span><span>Solid Explorer</span><span>Telegraph X</span>
@@ -1176,7 +392,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
   </footer>
 
 <nav class="dock" aria-label="Navegación del portfolio" data-i18n-aria="nav_aria">
-  <button type="button" class="is-active" data-nav="inicio">
+  <button type="button" aria-current="page" class="is-active" data-nav="inicio">
     <span class="dock-icon" aria-hidden="true">
       <span class="hicon icon-mask icon-home" aria-hidden="true"></span>
     </span>
@@ -1202,7 +418,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
   </button>
 </nav>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 (() => {
   const root=document.documentElement;
   const panels=[...document.querySelectorAll('[data-panel]')];
@@ -1212,23 +428,35 @@ html[data-theme="sakura"] .book-copy .book-cta{
   const themeIcon=document.getElementById('themeIcon');
 
   const browserLanguage=(navigator.languages?.[0]||navigator.language||'es').toLowerCase();
-  const locale=browserLanguage.startsWith('en')?'en':'es';
+  const pref=localStorage.getItem('rl-lang');
+  let locale=['es','en'].includes(pref)?pref:(browserLanguage.startsWith('en')?'en':'es');
+  const langButton=document.getElementById('lang');
+  function updateLabels(){
+  langButton.textContent=locale==='es'?'EN':'ES';
+  langButton.setAttribute('aria-label',locale==='es'?'Switch to English':'Cambiar a español');
+  }
+  updateLabels();
+  langButton.onclick=()=>{
+    locale=locale==='es'?'en':'es';
+    localStorage.setItem('rl-lang',locale);
+    updateLabels();
+    translate();
+    applyTheme(root.dataset.theme);
+    const total=document.getElementById('siteViewsTotal');
+    total.textContent=new Intl.NumberFormat(locale==='en'?'en-US':'es-ES').format(Number(total.textContent.replace(/[^0-9]/g,'')));
+  };
   const messages={
     es:{
-      profile_description:'Fundadora y CEO de RoCla™. Lidero la estrategia tecnológica y la dirección de productos digitales. Creadora de contenido desde 2019, con millones de lectores. Leo de agosto.',
       telegram:'Telegram',
       email:'Correo',
       latest_title:'Último en Roclahy',
       latest_subtitle:'Publicaciones más recientes',
-      projects_kicker:'Selección',
       projects_title:'Proyectos',
-      projects_intro:'Una selección de proyectos en los que trabajo.',
       project_new:'Nuevo',
       project_speedcopy:'Programa para Windows que copia y mueve archivos mucho más rápido, con cola de trabajos y pausa.',
       project_notas:'Aplicación gratuita y de código abierto de Notas para Android, ligera, minimalista y con cifrado.',
       project_telegram_id:'Un bot gratuito y sin anuncios para consultar rápidamente el ID de usuarios, bots, grupos y canales en Telegram.',
       project_rocla_proxy:'Proxy WEB personal para Telegram. Rápido, privado y fácil de administrar.',
-      project_argos:'Protege grupos y canales de Telegram con AntiRaid, CAPTCHA, moderación automática y configuración asistida por ASTRA IA.',
       project_mi_ecoflow:'Gestiona tu estación EcoFlow mediante Bluetooth, sin necesidad de Internet.',
       project_ussd:'Una app Android ligera para gestionar tu línea Cubacel: planes, consultas, red y seguridad.',
       project_vpn:'Una VPN multiprotocolo pensada para Cuba, con herramientas contra bloqueos, censura y anuncios.',
@@ -1237,8 +465,6 @@ html[data-theme="sakura"] .book-copy .book-cta{
       writing_title:'También escribo ficción.',
       writing_intro:'La tecnología es una parte de lo que hago; la escritura es otra.',
       bebe_kicker:'Una historia Wenclair',
-      bebe_desc:'Bebé Addams es mi proyecto de ficción dentro del universo de los Addams, con humor oscuro, drama y una historia contada desde mi propia mirada.',
-      bebe_note:'Bebé Addams llegó al #1 de la categoría Wenclair en Wattpad en español. Actualmente tiene dos libros y una banda sonora para acompañar la lectura.',
       book1:'Libro 1',
       book1_meta:'Bebé Addams · Popular',
       book2:'Libro 2',
@@ -1247,11 +473,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
       tech_writing_title:'Escritura tecnológica',
       tech_writing_subtitle:'También escribo sobre tecnología.',
       tech_writing_desc:'Artículos, análisis, tutoriales, reseñas y opinión sobre tecnología.',
-      links_kicker:'Trayectoria',
-      links_title:'Colaboraciones y trayectoria',
-      links_intro:'Proyectos, comunidades y servicios con los que he colaborado.',
       official_site:'Sitio oficial',
-      collabs:'Colaboraciones y trayectoria',
       nav_home:'Inicio',
       nav_projects:'Proyectos',
       nav_writing:'Escritura',
@@ -1264,22 +486,39 @@ html[data-theme="sakura"] .book-copy .book-cta{
       theme_light:'Cambiar a tema claro',
       theme_dark:'Cambiar a tema oscuro',
       theme_sakura:'Cambiar a tema Sakura',
+      role:"Fundadora y CEO de RoCla™",
+      profile_description:"Dirijo el diseño y la estrategia de productos digitales. Desde 2019 escribo sobre tecnología para millones de lectores. Leo de agosto.",
+      explore:"Ver proyectos",
+      featured:"Proyecto destacado",
+      spot:"Consulta tu saldo, gestiona tus planes y monitorea la red de Cubacel.",
+      see:"Conocer la app ↗",
+      all:"Ver todas ↗",
+      other:"Otros proyectos",
+      projects_kicker:"RoCla™",
+      projects_intro:"Una selección de las herramientas que he ayudado a crear.",
+      project_argos:"Moderación automática y protección contra ataques en grupos y canales de Telegram.",
+      rank:"N.º 1 en Wenclair · Wattpad en español",
+      bebe_note:"Dos libros y una banda sonora para acompañar la lectura.",
+      bebe_desc:"Una historia de humor oscuro y drama en el universo de los Addams.",
+      links_title:"Mi trayectoria",
+      links_kicker:"Rosanna",
+      links_intro:"De escribir sobre tecnología a dirigir productos digitales.",
+      first:"Empecé a publicar sobre tecnología. En Roclahy.com comparto tutoriales, análisis y experiencias personales.",
+      community:"Fundé una comunidad que reúne a más de 100 000 personas.",
+      founder:"Como fundadora y CEO, dirijo la estrategia de producto y participo en el diseño y las pruebas de calidad.",
+      collabs:"Colaboraciones",
     },
     en:{
-      profile_description:'Founder and CEO of RoCla™. I lead the technology strategy and digital product direction. Content creator since 2019, with millions of readers. An August Leo.',
       telegram:'Telegram',
       email:'Email',
       latest_title:'Latest from Roclahy',
       latest_subtitle:'Latest posts',
-      projects_kicker:'Selected work',
       projects_title:'Projects',
-      projects_intro:'A selection of projects I work on.',
       project_new:'New',
       project_speedcopy:'Windows program that copies and moves files much faster, with a job queue and pause.',
       project_notas:'Free and open source note-taking app for Android, lightweight, minimalist and encrypted.',
       project_telegram_id:'A free, ad-free bot for quickly looking up the IDs of Telegram users, bots, groups, and channels.',
       project_rocla_proxy:'Personal web proxy for Telegram. Fast, private, and easy to manage.',
-      project_argos:'Protect Telegram groups and channels with AntiRaid, CAPTCHA, automatic moderation and ASTRA AI-assisted configuration.',
       project_mi_ecoflow:'Manage your EcoFlow power station via Bluetooth, without an Internet connection.',
       project_ussd:'A lightweight Android app for managing your Cubacel line, including plans, queries, network tools, and security.',
       project_vpn:'A multi-protocol VPN built with Cuba in mind, with tools for bypassing blocks, censorship, and ads.',
@@ -1288,8 +527,6 @@ html[data-theme="sakura"] .book-copy .book-cta{
       writing_title:'I also write fiction.',
       writing_intro:'Technology is one part of what I do; writing is another.',
       bebe_kicker:'A Wenclair story',
-      bebe_desc:'Bebé Addams is my fiction project set in the Addams universe, with dark humor, drama, and a story told from my own perspective.',
-      bebe_note:'Bebé Addams reached #1 in Wattpad’s Spanish-language Wenclair category. It currently has two books and a soundtrack to accompany the reading experience.',
       book1:'Book 1',
       book1_meta:'Bebé Addams · Popular',
       book2:'Book 2',
@@ -1298,11 +535,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
       tech_writing_title:'Technology writing',
       tech_writing_subtitle:'I also write about technology.',
       tech_writing_desc:'Articles, analysis, tutorials, reviews, and technology commentary.',
-      links_kicker:'Experience',
-      links_title:'Collaborations and experience',
-      links_intro:'Projects, communities, and services I have collaborated with.',
       official_site:'Official site',
-      collabs:'Collaborations and work',
       nav_home:'Home',
       nav_projects:'Projects',
       nav_writing:'Writing',
@@ -1315,9 +548,31 @@ html[data-theme="sakura"] .book-copy .book-cta{
       theme_light:'Switch to light mode',
       theme_dark:'Switch to dark mode',
       theme_sakura:'Switch to Sakura theme',
+      role:"Founder & CEO of RoCla™",
+      profile_description:"I lead digital product design and strategy. Since 2019, my writing on technology has reached millions of readers. An August Leo.",
+      explore:"View projects",
+      featured:"Featured project",
+      spot:"Check your balance, manage plans and monitor the Cubacel network.",
+      see:"Explore the app ↗",
+      all:"View all ↗",
+      other:"Other projects",
+      projects_kicker:"RoCla™",
+      projects_intro:"A selection of tools I’ve helped build.",
+      project_argos:"Automated moderation and raid protection for Telegram groups and channels.",
+      rank:"No. 1 in Wenclair · Spanish-language Wattpad",
+      bebe_note:"Two books and a soundtrack to accompany the story.",
+      bebe_desc:"A story of dark humor and drama set in the Addams universe.",
+      links_title:"My journey",
+      links_kicker:"Rosanna",
+      links_intro:"From writing about technology to leading digital products.",
+      first:"I started writing about technology. I share guides, reviews and personal experiences on Roclahy.com.",
+      community:"I founded a community of over 100,000 people.",
+      founder:"As founder and CEO, I lead product strategy and contribute to design and quality assurance.",
+      collabs:"Collaborations",
     }
   };
   const t=(key)=>messages[locale][key]||messages.es[key]||key;
+  function translate(){
   document.documentElement.lang=locale;
   document.title=locale==='en'?'Rosanna — Roclahy':'Rosanna — Roclahy';
   document.querySelectorAll('[data-i18n]').forEach((el)=>{
@@ -1328,8 +583,10 @@ html[data-theme="sakura"] .book-copy .book-cta{
     const key=el.dataset.i18nAria;
     if(messages[locale][key]) el.setAttribute('aria-label',messages[locale][key]);
   });
+  }
+  translate();
   const verified=document.querySelector('.verified-icon');
-  if(verified) verified.setAttribute('aria-label',t('verified'));
+  if(verified) verified.setAttribute('aria-hidden','true');
   const metricLabel=document.querySelector('.site-metric span');
   if(metricLabel) metricLabel.textContent=t('views');
   const tgFallback=document.getElementById('latestTelegramText');
@@ -1363,6 +620,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
       const tgMeta=document.getElementById('latestTelegramMeta');
       if(data.telegram && tg && tgText){
         tg.href=data.telegram.url || 'https://t.me/fundadora';
+        tgText.removeAttribute('data-i18n');
         tgText.textContent=(data.telegram.text || 'Nueva publicación en Telegram').replace(/([0-9#*])[\uFE0E\uFE0F]?\u20E3/g,'$1');
         if(tgMeta) tgMeta.textContent=data.telegram.date || '@fundadora';
       }
@@ -1376,7 +634,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
         const title=item.querySelector('strong');
         const meta=item.querySelector('small');
         if(title) title.textContent=article.title;
-        if(meta) meta.textContent=article.category || t('recent_article');
+        if(meta && article.category){meta.removeAttribute('data-i18n');meta.textContent=article.category;}
       });
     }catch(_){}
   }
@@ -1389,7 +647,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
     const el=document.getElementById('siteViewsTotal');
     if(!metric || !el) return;
 
-    const formatter=new Intl.NumberFormat(locale==='en'?'en-US':'es-ES');
+    const formatter={format:n=>n.toLocaleString(locale==='en'?'en-US':'es-ES')};
     let target=BASELINE_TOTAL;
     let started=false;
     let targetReady=false;
@@ -1425,7 +683,8 @@ html[data-theme="sakura"] .book-copy .book-cta{
       started=true;
       cleanup();
 
-      const duration=2600;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const duration=650;
       const startedAt=performance.now();
       el.textContent='0';
 
@@ -1496,9 +755,13 @@ html[data-theme="sakura"] .book-copy .book-cta{
 
   function show(name){
     panels.forEach(p=>p.hidden=p.dataset.panel!==name);
-    nav.forEach(b=>b.classList.toggle('is-active',b.dataset.nav===name));
+    nav.forEach(b=>{
+      b.classList.toggle('is-active',b.dataset.nav===name);
+      if(b.dataset.nav===name)b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
     history.replaceState(null,'','#'+name);
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'instant'});
   }
   nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.nav)));
   go.forEach(b=>b.addEventListener('click',(e)=>{if(b.dataset.go){e.preventDefault();show(b.dataset.go)}}));
@@ -1510,6 +773,7 @@ html[data-theme="sakura"] .book-copy .book-cta{
     const saved=mode==='light'?'sakura':mode;
     const value=themes.includes(saved)?saved:'dark';
     root.setAttribute('data-theme',value);
+    document.querySelector('meta[name=theme-color]').content=value==='dark'?'#000000':'#fff8fa';
     localStorage.setItem('roclahy-theme-v2',value);
 
     const next=value==='dark'?'sakura':'dark';
@@ -1528,7 +792,12 @@ html[data-theme="sakura"] .book-copy .book-cta{
   applyTheme(localStorage.getItem('roclahy-theme-v2')||'dark');
   trigger.addEventListener('click',()=>{
     const current=root.getAttribute('data-theme')||'dark';
-    applyTheme(current==='dark'?'sakura':'dark');
+    const change=()=>applyTheme(current==='dark'?'sakura':'dark');
+    if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const rect=trigger.getBoundingClientRect();
+      root.style.setProperty('--x',rect.left+rect.width/2+'px');
+      document.startViewTransition(change);
+    }else change();
   });
 })();
 </script>
