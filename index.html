@@ -60,7 +60,7 @@ img{display:block;object-fit:cover}
 .dock .is-active{color:var(--accent);background:var(--wash)}
 .hero{position:relative;padding:56px 0 48px 172px}
 .profile-block{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
-.avatar{position:absolute;left:6px;top:62px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;box-shadow:0 0 80px var(--wash)}
+.avatar{position:absolute;left:6px;top:62px;width:126px;height:126px;border-radius:50%;outline:1px solid var(--edge);outline-offset:5px;}
 .profile-name{display:flex;align-items:center;gap:9px;font-size:38px;line-height:1.15;letter-spacing:-.055em}
 .verified-icon{display:block;width:22px;color:var(--accent)}
 .profile-handle,.profile-description,small,.subhead p,.writing-hero p,.timeline p,.writing-note,.site-footer,.site-metric{color:var(--muted)}
@@ -70,8 +70,8 @@ img{display:block;object-fit:cover}
 .profile-contact-links{margin-top:22px}
 .profile-contact-links a{font-size:14px;font-weight:600;min-height:44px;padding:0 20px;border:1px solid var(--edge);border-radius:28px}
 .profile-contact-links a:first-child{background:var(--fg);color:var(--bg)}
-.spot,.grid .project,.writing-card{border-radius:24px;border:1px solid var(--edge);overflow:hidden}
-.spot{display:grid;position:relative;gap:5px;padding:30px 42% 30px 36px;background:radial-gradient(ellipse 48% 160% at 75% 100%,#525cff69,transparent),linear-gradient(110deg,var(--card),var(--wash));color:var(--muted)}
+.spot{overflow:hidden;border-block:1px solid var(--edge)}
+.spot{display:grid;position:relative;gap:5px;padding:30px 42% 30px 0;color:var(--muted)}
 .spot img{position:absolute;right:13%;width:24%;height:auto;top:24px;transform:rotate(10deg);transition:transform .4s;filter:drop-shadow(0 8px 18px #0004)}
 .spot strong{color:var(--fg);font-size:32px;letter-spacing:-.05em;line-height:1.3}
 .kicker,.subhead .kicker,.writing-hero .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
@@ -82,7 +82,7 @@ img{display:block;object-fit:cover}
 h3{font-size:24px;letter-spacing:-.045em;line-height:1.25}
 .section-title,h3+.project-list,h3+.trajectory-card{padding:0 0 14px}
 .latest-item,.project-list .project,.row{padding:19px 0;border-top:1px solid var(--edge);gap:16px}
-.latest-item:after,.project:after,.row:after{content:'↗';margin-left:auto;font-size:20px;color:var(--muted)}
+.project-list .project:after,.row:after{content:'↗';margin-left:auto;font-size:20px;color:var(--muted)}
 .latest-source,.project-logo,.row-icon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--card)}
 .latest-source img,.project-logo img,.row-icon img{width:100%;height:100%;min-height:0}
 .telegram-item .latest-source{background:var(--wash);color:var(--accent)}
@@ -91,20 +91,17 @@ h3{font-size:24px;letter-spacing:-.045em;line-height:1.25}
 small{display:block;font-size:14px;margin-top:4px}
 .site-metric,.site-footer{font-size:12px;justify-content:center;margin-top:34px;gap:7px}
 .site-metric-eye,.site-footer-logo{width:17px;border-radius:5px}
-.subhead{padding:54px 0 32px}
-h2{font-size:clamp(36px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin:8px 0 12px}
+.subhead{padding:42px 0 22px}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin:8px 0 12px}
 .grid,.books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid .project{--tint:#6264ff38;position:relative;flex-direction:column;align-items:start;padding:26px;background:radial-gradient(ellipse at top left,var(--tint),transparent 75%),var(--card)}
-.grid .project:nth-child(2){--tint:#f5b03a30}
-.grid .project:nth-child(3){--tint:#157aff40}
-.grid .project:nth-child(4){--tint:#8796ae40}
-.grid .project:after{position:absolute;right:24px;top:23px}
-.grid strong{font-size:22px;letter-spacing:-.035em}
+.grid .project{align-items:flex-start;gap:16px;padding:24px 0;border-top:1px solid var(--edge)}
+.grid{gap:0 36px}
+.grid strong{font-size:20px;letter-spacing:-.035em}
 .grid .project-logo{width:58px;height:58px;margin-bottom:10px}
 .grid small{font-size:15px}
 .project-badge{font-size:11px;padding:2px 8px;border-radius:14px;background:var(--wash);color:var(--accent)}
-.writing-card{padding:36px;text-align:center;background:radial-gradient(ellipse at 25% 54%,#d9963730,transparent 42%),radial-gradient(ellipse at 75% 54%,#d935ae33,transparent 42%),var(--card)}
-.writing-hero h2{font-family:Georgia,serif;font-weight:500}
+.writing-card{padding:48px 0 32px;text-align:center;border-bottom:1px solid var(--edge)}
+.writing-hero h2{font-size:clamp(40px,6vw,60px);font-family:Georgia,serif;font-weight:500}
 .books-grid{max-width:490px;margin:32px auto;gap:32px}
 .book-cover{width:100%;max-width:178px;aspect-ratio:2/3;margin:0 auto 16px;border-radius:5px 12px 12px 5px;box-shadow:0 12px 28px #0004;transition:transform .3s}
 .book-copy>*:not(small){display:block}
@@ -115,8 +112,9 @@ h2{font-size:clamp(36px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin
 .timeline li:before{content:'';position:absolute;left:-34px;top:9px;background:var(--accent);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 5px var(--wash)}
 .timeline strong{font-size:20px;letter-spacing:-.04em}
 .timeline p{max-width:620px}
-.collabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:var(--edge);gap:1px}
-.collabs span{padding:22px 4px;text-align:center;font-weight:650;letter-spacing:-.035em;background:var(--card);color:var(--muted)}
+.collabs{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:20px}
+.collabs span{font-weight:540;color:var(--muted)}
+.collabs span:not(:last-child):after{content:"·";margin:0 12px;color:var(--accent)}
 @media(hover:hover){
  .spot:hover img{transform:rotate(7deg) translateY(-5px)}
  .book-card:hover img,.grid .project:hover{transform:translateY(-4px)}
@@ -142,9 +140,9 @@ h2{font-size:clamp(36px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin
  .role{font-size:16px}
  .profile-contact-links{justify-content:center}
  .profile-contact-links a{padding:0 14px;gap:6px;font-size:13px}
- .spot{padding:23px 38% 23px 20px;font-size:14px}
+ .spot{padding:23px 40% 23px 0;font-size:14px}
  .spot strong{font-size:25px}
- .spot img{width:39%;right:-5%;top:34px}
+ .spot img{width:39%;right:-2%;top:24px}
  .spot .kicker{font-size:10px}
  .section{margin-top:32px}
  h3{font-size:20px}
@@ -152,13 +150,12 @@ h2{font-size:clamp(36px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin
  .latest-item,.project-list .project{gap:11px;font-size:15px}
  .latest-source{width:36px;height:36px}
  .subhead{padding:30px 0 24px}
- .grid{grid-template-columns:1fr;gap:12px}
- .grid .project{padding:21px}
- .grid .project-logo{width:48px;height:48px;margin:0}
- .writing-card{padding:25px 16px}
+ .grid{grid-template-columns:1fr;gap:0}
+ .grid .project{padding:20px 0;gap:13px}
+ .grid .project-logo{width:46px;height:48px;margin:0}
+ .writing-card{padding:32px 0}
  .books-grid{gap:16px}
- .collabs{grid-template-columns:repeat(2,1fr);font-size:14px}
- .collabs span:last-child{grid-column:1/-1}
+ .collabs{font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){
  .panel{animation:enter .25s ease-out}
@@ -176,7 +173,7 @@ html{scroll-padding-bottom:108px}
 .latest-copy,.project>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){
  .profile-contact-links a{font-size:12px;padding:0 11px}
- .spot{padding-left:15px}
+ .spot{padding-left:0}
  .spot strong{font-size:22px}
  .spot img{top:48px}
  .section-title h3{font-size:18px}
@@ -222,7 +219,6 @@ html{scroll-padding-bottom:108px}
       </div>
     </div>
     <a class="spot" href="https://roclaussd.roclahy.com/" target="_blank" rel="noopener">
-      <span class="kicker" data-i18n="featured">Proyecto destacado</span>
       <strong>RoCla USSD</strong>
       <span data-i18n="spot">Consulta tu saldo, gestiona tus planes y monitorea la red de Cubacel.</span>
       <b data-i18n="see">Conocer la app ↗</b>
@@ -276,9 +272,7 @@ html{scroll-padding-bottom:108px}
 
   <section class="panel" data-panel="proyectos" hidden>
     <div class="subhead">
-      <p class="kicker" data-i18n="projects_kicker">RoCla™</p>
       <h2 data-i18n="projects_title">Proyectos</h2>
-      <p data-i18n="projects_intro">Una selección de las herramientas que he ayudado a crear.</p>
     </div>
     <div class="grid">
 <a class="project" href="https://roclaussd.roclahy.com/" target="_blank" rel="noopener">
@@ -330,11 +324,6 @@ html{scroll-padding-bottom:108px}
   </section>
 
   <section class="panel" data-panel="escritura" hidden>
-    <div class="subhead">
-      <p class="kicker" data-i18n="writing_kicker">Escritura</p>
-      <h2 data-i18n="writing_title">También escribo ficción.</h2>
-      <p data-i18n="writing_intro">La tecnología es una parte de lo que hago; la escritura es otra.</p>
-    </div>
     <article class="writing-card">
       <div class="writing-hero">
         <p class="kicker" data-i18n="bebe_kicker">Una historia Wenclair</p>
@@ -365,9 +354,7 @@ html{scroll-padding-bottom:108px}
 
   <section class="panel" data-panel="enlaces" hidden>
     <div class="subhead">
-      <p class="kicker" data-i18n="links_kicker">Rosanna</p>
       <h2 data-i18n="links_title">Mi trayectoria</h2>
-      <p data-i18n="links_intro">De escribir sobre tecnología a dirigir productos digitales.</p>
     </div>
 
     <ol class="timeline">
@@ -461,9 +448,7 @@ html{scroll-padding-bottom:108px}
       project_ussd:'Una app Android ligera para gestionar tu línea Cubacel: planes, consultas, red y seguridad.',
       project_vpn:'Una VPN multiprotocolo pensada para Cuba, con herramientas contra bloqueos, censura y anuncios.',
       project_roclahy:'Mi publicación de tecnología, con tutoriales, reseñas, análisis y soluciones para el día a día digital.',
-      writing_kicker:'Escritura',
-      writing_title:'También escribo ficción.',
-      writing_intro:'La tecnología es una parte de lo que hago; la escritura es otra.',
+
       bebe_kicker:'Una historia Wenclair',
       book1:'Libro 1',
       book1_meta:'Bebé Addams · Popular',
@@ -489,20 +474,15 @@ html{scroll-padding-bottom:108px}
       role:"Fundadora y CEO de RoCla™",
       profile_description:"Dirijo el diseño y la estrategia de productos digitales. Desde 2019 escribo sobre tecnología para millones de lectores. Leo de agosto.",
       explore:"Ver proyectos",
-      featured:"Proyecto destacado",
       spot:"Consulta tu saldo, gestiona tus planes y monitorea la red de Cubacel.",
       see:"Conocer la app ↗",
       all:"Ver todas ↗",
       other:"Otros proyectos",
-      projects_kicker:"RoCla™",
-      projects_intro:"Una selección de las herramientas que he ayudado a crear.",
       project_argos:"Moderación automática y protección contra ataques en grupos y canales de Telegram.",
       rank:"N.º 1 en Wenclair · Wattpad en español",
       bebe_note:"Dos libros y una banda sonora para acompañar la lectura.",
       bebe_desc:"Una historia de humor oscuro y drama en el universo de los Addams.",
       links_title:"Mi trayectoria",
-      links_kicker:"Rosanna",
-      links_intro:"De escribir sobre tecnología a dirigir productos digitales.",
       first:"Empecé a publicar sobre tecnología. En Roclahy.com comparto tutoriales, análisis y experiencias personales.",
       community:"Fundé una comunidad que reúne a más de 100 000 personas.",
       founder:"Como fundadora y CEO, dirijo la estrategia de producto y participo en el diseño y las pruebas de calidad.",
@@ -523,9 +503,7 @@ html{scroll-padding-bottom:108px}
       project_ussd:'A lightweight Android app for managing your Cubacel line, including plans, queries, network tools, and security.',
       project_vpn:'A multi-protocol VPN built with Cuba in mind, with tools for bypassing blocks, censorship, and ads.',
       project_roclahy:'My technology publication, with tutorials, reviews, analysis, and practical solutions for everyday digital life.',
-      writing_kicker:'Writing',
-      writing_title:'I also write fiction.',
-      writing_intro:'Technology is one part of what I do; writing is another.',
+
       bebe_kicker:'A Wenclair story',
       book1:'Book 1',
       book1_meta:'Bebé Addams · Popular',
@@ -551,20 +529,15 @@ html{scroll-padding-bottom:108px}
       role:"Founder & CEO of RoCla™",
       profile_description:"I lead digital product design and strategy. Since 2019, my writing on technology has reached millions of readers. An August Leo.",
       explore:"View projects",
-      featured:"Featured project",
       spot:"Check your balance, manage plans and monitor the Cubacel network.",
       see:"Explore the app ↗",
       all:"View all ↗",
       other:"Other projects",
-      projects_kicker:"RoCla™",
-      projects_intro:"A selection of tools I’ve helped build.",
       project_argos:"Automated moderation and raid protection for Telegram groups and channels.",
       rank:"No. 1 in Wenclair · Spanish-language Wattpad",
       bebe_note:"Two books and a soundtrack to accompany the story.",
       bebe_desc:"A story of dark humor and drama set in the Addams universe.",
       links_title:"My journey",
-      links_kicker:"Rosanna",
-      links_intro:"From writing about technology to leading digital products.",
       first:"I started writing about technology. I share guides, reviews and personal experiences on Roclahy.com.",
       community:"I founded a community of over 100,000 people.",
       founder:"As founder and CEO, I lead product strategy and contribute to design and quality assurance.",
